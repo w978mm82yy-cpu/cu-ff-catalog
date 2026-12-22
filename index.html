@@ -676,6 +676,13 @@ body.hasbar .foot { padding-bottom: 104px; }
     return qty >= MAX_ITEM_QTY ? ' disabled aria-disabled="true"' : '';
   }
 
+  /* 입력칸에 포커스가 있어 스테퍼를 다시 그리지 못할 때도 + 버튼의 disabled 상태만 따로 맞춘다 */
+  function setPlusDisabled(btn, qty) {
+    if (!btn) return;
+    if (qty >= MAX_ITEM_QTY) { btn.setAttribute('disabled', ''); btn.setAttribute('aria-disabled', 'true'); }
+    else { btn.removeAttribute('disabled'); btn.setAttribute('aria-disabled', 'false'); }
+  }
+
   function ctrlHTML(it, qty) {
     if (!qty) {
       return '<button type="button" class="addbtn" data-add="' + it.id + '" aria-label="' + esc(it.name) + ' 담기">' +
@@ -814,6 +821,7 @@ body.hasbar .foot { padding-bottom: 104px; }
       var ctrl = card.querySelector('.ctrl');
       var inCard = sourceEl && ctrl && ctrl.contains ? ctrl.contains(sourceEl) : false;
       if (ctrl && !inCard) ctrl.innerHTML = ctrlHTML(ITEM_MAP[id], q);
+      else if (ctrl && ctrl.querySelector) setPlusDisabled(ctrl.querySelector('.sbtn.plus'), q);
     }
     updateBar();
     if (sheetOpen) {
@@ -837,10 +845,7 @@ body.hasbar .foot { padding-bottom: 104px; }
         var f = row.querySelector('.qi-formula');
         if (f) f.innerHTML = fmt(it.price) + '원 × ' + q + '개 = <b>' + fmt(it.price * q) + '원</b>';
         var pb = row.querySelector ? row.querySelector('.sbtn.plus') : null;
-        if (pb) {
-          if (q >= MAX_ITEM_QTY) { pb.setAttribute('disabled', ''); pb.setAttribute('aria-disabled', 'true'); }
-          else { pb.removeAttribute('disabled'); pb.setAttribute('aria-disabled', 'false'); }
-        }
+        setPlusDisabled(pb, q);
       }
     }
     refreshQuoteOut();
@@ -1014,6 +1019,7 @@ body.hasbar .foot { padding-bottom: 104px; }
     var ctrl = document.getElementById('detCtrl');
     var inDet = skipEl && ctrl && ctrl.contains ? ctrl.contains(skipEl) : false;
     if (ctrl && !inDet) ctrl.innerHTML = ctrlHTML(it, q);
+    else if (ctrl && ctrl.querySelector) setPlusDisabled(ctrl.querySelector('.sbtn.plus'), q);
     var lim = document.getElementById('detLimit');
     if (lim) {
       if (q >= MAX_ITEM_QTY) { lim.classList.add('hit'); lim.textContent = '1상품당 최대 99개 · 최대 수량에 도달했어요'; }
