@@ -65,6 +65,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
 .hero-badges .hero-min { margin: 0; }
 .hero-2day { background: #FEF3C7; color: #78350F; }
+.hero-bulk { background: #FFFFFF; color: #4C1D95; }
 .hero-notice { margin: 8px 0 0; font-size: 12.5px; font-weight: 700; color: #fff; line-height: 1.4; }
 /* 담당자 신원·결제 신뢰 박스: 히어로 그라디언트 위에 어두운 반투명 판을 깔아 대비 확보 */
 .hero-trust { margin: 9px 0 0; padding: 8px 11px 9px; border-radius: 12px; background: rgb(0 0 0 / .18); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; line-height: 1.45; color: #fff; }
@@ -181,6 +182,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .price { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
 .price small { font-size: 11.5px; font-weight: 600; color: var(--quiet); margin-left: 1px; }
 .ctrl { margin-top: auto; padding-top: 6px; }
+.bulkline { margin: 0 0 5px; padding: 3px 6px; border-radius: 8px; background: var(--fill); color: var(--key); font-size: 10.5px; font-weight: 800; line-height: 1.3; text-align: center; }
+.bulkline.on { background: var(--lime-soft); color: var(--lime-ink); }
+@media (prefers-color-scheme: dark) { .bulkline { color: #D9C8FB; } .bulkline.on { color: #D9F99D; } }
 .addbtn { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--fill); color: var(--key);
   font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
   transition: transform .12s ease-out, background-color .15s; }
@@ -220,7 +224,10 @@ body.hasbar .foot { padding-bottom: 104px; }
 .bar-info { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
 .bar-count { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
 .bar-min { font-size: 11.5px; font-weight: 800; color: #92400E; }
-@media (prefers-color-scheme: dark) { .bar-min { color: #FCD34D; } }
+.bar-disc { font-size: 11.5px; font-weight: 800; color: #15803D; }
+@media (prefers-color-scheme: dark) { .bar-min { color: #FCD34D; } .bar-disc { color: #86EFAC; } }
+.bar-total-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.bar-was { font-size: 12.5px; font-weight: 700; color: var(--quiet); text-decoration: line-through; }
 .bar-total { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
 .bar-go { flex: none; display: inline-flex; align-items: center; gap: 2px; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--key); color: var(--onkey); font-size: 15px; font-weight: 800; }
 
@@ -253,6 +260,14 @@ body.hasbar .foot { padding-bottom: 104px; }
 .qi-name { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .qi-formula { margin: 2px 0 0; font-size: 11.5px; color: var(--quiet); font-weight: 600; }
 .qi-formula b { color: var(--text); font-size: 12.5px; }
+.qi-formula s { color: var(--faint); font-weight: 600; }
+.qi-disc { margin: 3px 0 0; font-size: 11.5px; color: var(--quiet); font-weight: 700; line-height: 1.35; }
+.qi-disc s { color: var(--faint); font-weight: 600; }
+.qi-disc b { color: #15803D; font-size: 12.5px; font-weight: 800; }
+.qbulk-tag { display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 999px; background: var(--lime-soft); color: var(--lime-ink); font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
+.qbulk-amt { color: #15803D; font-weight: 800; }
+.qi-tip { margin: 3px 0 0; font-size: 11px; color: var(--quiet); font-weight: 700; }
+@media (prefers-color-scheme: dark) { .qi-disc b { color: #86EFAC; } .qbulk-tag { color: #D9F99D; } .qbulk-amt { color: #86EFAC; } }
 .stepper.sm { flex: none; gap: 3px; }
 .stepper.sm .sbtn { width: 44px; height: 44px; min-width: 44px; border-radius: 12px; }
 .stepper.sm .sbtn .glyph { width: 20px; height: 20px; }
@@ -266,6 +281,9 @@ body.hasbar .foot { padding-bottom: 104px; }
 .sum-row b { color: var(--text); }
 .sum-grand { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 700; }
 .sum-grand strong { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--key); }
+.sum-disc-amt { color: #15803D; font-weight: 800; }
+.sum-disc-amt b { color: #15803D; }
+@media (prefers-color-scheme: dark) { .sum-disc-amt, .sum-disc-amt b { color: #86EFAC; } }
 @media (prefers-color-scheme: dark) { .sum-grand strong { color: #D9C8FB; } }
 .minbox { margin-top: 10px; border: 1.5px solid transparent; border-radius: 14px; padding: 11px 13px; font-size: 13.5px; font-weight: 800; line-height: 1.35; text-align: center; }
 .minbox.warn { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
@@ -362,8 +380,11 @@ body.hasbar .foot { padding-bottom: 104px; }
 .det-badge.new { background: var(--lime); color: var(--lime-ink); letter-spacing: .03em; }
 @media (prefers-color-scheme: dark) { .det-badge.cat { color: #D9C8FB; } }
 .det-name { margin: 0 0 4px; font-size: 19px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; }
-.det-price { margin: 0 0 12px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.det-price { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
 .det-price small { font-size: 13px; font-weight: 600; color: var(--quiet); margin-left: 1px; }
+.det-bulk { margin: 0 0 12px; padding: 8px 11px; border-radius: 12px; background: var(--fill); color: var(--quiet); font-size: 12.5px; font-weight: 700; line-height: 1.4; text-align: center; }
+.det-bulk.on { background: var(--lime-soft); color: var(--lime-ink); font-weight: 800; }
+@media (prefers-color-scheme: dark) { .det-bulk.on { color: #D9F99D; } }
 .det-meta { margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: var(--fill); display: flex; flex-direction: column; gap: 6px; }
 .det-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; }
 .det-row .k { color: var(--quiet); font-weight: 600; flex: none; }
@@ -410,6 +431,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   <div class="hero-badges">
     <p class="hero-min">최소 주문금액 50,000원부터 · 창원 지역 내 배달 가능</p>
     <p class="hero-min hero-2day">최소 2일 전 주문 (당일 불가)</p>
+    <p class="hero-min hero-bulk">동일 상품 10개↑ 10% 할인</p>
   </div>
   <p class="hero-notice">발주 후 진행되어 당일 구매는 불가하며, 최소 2일 전 주문해 주세요.</p>
   <div class="hero-trust" role="note" aria-label="운영·결제 안내">
@@ -470,7 +492,8 @@ body.hasbar .foot { padding-bottom: 104px; }
   <span class="bar-info">
     <span class="bar-count" id="barCount">선택 0종 · 0개</span>
     <span class="bar-min" id="barMin" hidden></span>
-    <span class="bar-total" id="barTotal">0원</span>
+    <span class="bar-disc" id="barDisc" hidden></span>
+    <span class="bar-total-line"><s class="bar-was" id="barWas" hidden></s><span class="bar-total" id="barTotal">0원</span></span>
   </span>
   <span class="bar-go">견적서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
 </button>
@@ -496,10 +519,12 @@ body.hasbar .foot { padding-bottom: 104px; }
       <div class="sum">
         <div class="sum-row"><span>담은 상품</span><span><b id="sumSpecies">0</b>종 · <b id="sumQty">0개</b></span></div>
         <div class="sum-row"><span>개당 평균 단가</span><span><b id="avgUnit">0원</b></span></div>
-        <div class="sum-grand"><span>총 예상 금액</span><strong id="sumTotal">0원</strong></div>
+        <div class="sum-row" id="sumGrossRow" hidden><span>정가 합계</span><span><b id="sumGross">0원</b></span></div>
+        <div class="sum-row sum-disc" id="sumDiscRow" hidden><span>대량 할인 (10% · <b id="sumDiscSpecies">0</b>종)</span><span class="sum-disc-amt">-<b id="sumDisc">0원</b></span></div>
+        <div class="sum-grand"><span>최종 예상 금액</span><strong id="sumTotal">0원</strong></div>
       </div>
 
-      <div class="minbox warn" id="minBox" role="status" aria-live="polite"><span id="minBoxText">최소 주문금액 50,000원입니다 · 50,000원 더 담아주세요</span></div>
+      <div class="minbox warn" id="minBox" role="status" aria-live="polite"><span id="minBoxText">정가 기준 최소 50,000원 (50,000원 부족)</span></div>
 
       <div class="ordinfo">
         <label class="ordfield" for="wantWhen">
@@ -615,6 +640,9 @@ body.hasbar .foot { padding-bottom: 104px; }
   var SMS_IS_IOS = /iPhone|iPad|iPod/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   var MIN_ORDER_AMOUNT = 50000;
   var MAX_ITEM_QTY = 99;
+  /* 동일 상품 대량 할인: 한 상품을 10개 이상 담으면 그 상품 라인 금액의 10% (10원 단위 절사) */
+  var BULK_QTY_THRESHOLD = 10;
+  var BULK_DISCOUNT_RATE = 0.10;
 
   var ITEMS = DATA.map(function (d) {
     return {
@@ -675,6 +703,8 @@ body.hasbar .foot { padding-bottom: 104px; }
     bar: document.getElementById('bar'),
     barCount: document.getElementById('barCount'),
     barMin: document.getElementById('barMin'),
+    barDisc: document.getElementById('barDisc'),
+    barWas: document.getElementById('barWas'),
     barTotal: document.getElementById('barTotal'),
     setsRow: document.getElementById('setsRow'),
     lastOrder: document.getElementById('lastOrder'),
@@ -696,6 +726,11 @@ body.hasbar .foot { padding-bottom: 104px; }
     sumQty: document.getElementById('sumQty'),
     sumTotal: document.getElementById('sumTotal'),
     avgUnit: document.getElementById('avgUnit'),
+    sumGrossRow: document.getElementById('sumGrossRow'),
+    sumGross: document.getElementById('sumGross'),
+    sumDiscRow: document.getElementById('sumDiscRow'),
+    sumDisc: document.getElementById('sumDisc'),
+    sumDiscSpecies: document.getElementById('sumDiscSpecies'),
     minBox: document.getElementById('minBox'),
     minBoxText: document.getElementById('minBoxText'),
     quoteOut: document.getElementById('quoteOut'),
@@ -808,16 +843,33 @@ body.hasbar .foot { padding-bottom: 104px; }
     else { btn.removeAttribute('disabled'); btn.setAttribute('aria-disabled', 'false'); }
   }
 
-  function ctrlHTML(it, qty) {
+  function ctrlHTML(it, qty, noBulk) {
+    var bulk = noBulk ? null : bulkInfo(it.price, qty);
+    var bulkHTML = bulk ? '<p class="bulkline' + (bulk.on ? ' on' : '') + '">' + esc(bulk.text) + '</p>' : '';
     if (!qty) {
-      return '<button type="button" class="addbtn" data-add="' + it.id + '" aria-label="' + esc(it.name) + ' 담기">' +
+      return bulkHTML + '<button type="button" class="addbtn" data-add="' + it.id + '" aria-label="' + esc(it.name) + ' 담기">' +
         '<svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>담기</button>';
     }
-    return '<div class="stepper">' +
+    return bulkHTML + '<div class="stepper">' +
       '<button type="button" class="sbtn minus" data-dec="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
       qtyInputHTML(it, qty) +
       '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 늘리기"' + plusDisabledAttr(qty) + '><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
       '</div>';
+  }
+
+  /* 한 상품 라인 계산: 정가 합계(gross) / 10개↑ 10% 할인(discount, 10원 단위 절사) / 최종 금액(net) */
+  function lineCalc(price, qty) {
+    var gross = price * qty;
+    var discount = qty >= BULK_QTY_THRESHOLD ? Math.floor(gross * BULK_DISCOUNT_RATE / 10 + 1e-9) * 10 : 0;
+    return { gross: gross, discount: discount, net: gross - discount };
+  }
+
+  /* 담은 수량에 따른 대량 할인 한 줄 안내: 1~9개는 남은 수량 팁, 10개 이상은 적용 표시 */
+  function bulkInfo(price, qty) {
+    if (!(qty > 0)) return null;
+    var lc = lineCalc(price, qty);
+    if (lc.discount > 0) return { on: true, text: '10% 할인 적용' };
+    return { on: false, text: (BULK_QTY_THRESHOLD - qty) + '개 더 담으면 10% 할인' };
   }
 
   function shortNameHTML(name) {
@@ -869,13 +921,16 @@ body.hasbar .foot { padding-bottom: 104px; }
   }
 
   function totals() {
-    var species = 0, qty = 0, total = 0;
+    var species = 0, qty = 0, gross = 0, discount = 0, net = 0, discountedSpecies = 0;
     cart.forEach(function (n, id) {
       var it = ITEM_MAP[id];
       if (!it) return;
-      species++; qty += n; total += it.price * n;
+      var lc = lineCalc(it.price, n);
+      species++; qty += n; gross += lc.gross; discount += lc.discount; net += lc.net;
+      if (lc.discount > 0) discountedSpecies++;
     });
-    return { species: species, qty: qty, total: total };
+    /* total = 할인 반영 최종 금액, gross = 할인 전 정가 합계 (최소 주문금액 판정은 gross 기준) */
+    return { species: species, qty: qty, total: net, gross: gross, discount: discount, discountedSpecies: discountedSpecies };
   }
 
   function updateBar() {
@@ -889,13 +944,24 @@ body.hasbar .foot { padding-bottom: 104px; }
     els.bar.hidden = false;
     document.body.classList.add('hasbar');
     els.barCount.textContent = '선택 ' + t.species + '종 · ' + fmt(t.qty) + '개';
-    var lack = MIN_ORDER_AMOUNT - t.total;
+    var lack = MIN_ORDER_AMOUNT - t.gross;
     if (lack > 0) {
       els.barMin.hidden = false;
       els.barMin.textContent = '최소 5만원 (' + fmt(lack) + '원 부족)';
     } else {
       els.barMin.hidden = true;
       els.barMin.textContent = '';
+    }
+    if (t.discount > 0) {
+      els.barDisc.hidden = false;
+      els.barDisc.textContent = '10% 할인 -' + fmt(t.discount) + '원';
+      els.barWas.hidden = false;
+      els.barWas.textContent = fmt(t.gross) + '원';
+    } else {
+      els.barDisc.hidden = true;
+      els.barDisc.textContent = '';
+      els.barWas.hidden = true;
+      els.barWas.textContent = '';
     }
     els.barTotal.textContent = fmt(t.total) + '원';
     updateLastOrderBtn();
@@ -1059,7 +1125,7 @@ body.hasbar .foot { padding-bottom: 104px; }
     pairs.forEach(function (p) {
       var it = ITEM_MAP[p[0]];
       if (!it) return;
-      species++; total += it.price * p[1];
+      species++; total += lineCalc(it.price, p[1]).net;
     });
     if (!species) { els.lastOrder.hidden = true; return; }
     els.lastOrderSum.textContent = '(' + fmt(species) + '종 · ' + fmt(total) + '원)';
@@ -1157,18 +1223,39 @@ body.hasbar .foot { padding-bottom: 104px; }
     if (detailOpen) refreshDetailCtrl(sourceEl);
   }
 
-  function updateSheetLive(id, q) {
-    var t = totals();
+  function syncSummary(t) {
     els.sumSpecies.textContent = String(t.species);
     els.sumQty.textContent = fmt(t.qty) + '개';
     els.sumTotal.textContent = fmt(t.total) + '원';
     els.avgUnit.textContent = t.qty > 0 ? fmt(Math.round(t.total / t.qty)) + '원' : '0원';
+    var hasDisc = t.discount > 0;
+    if (els.sumGrossRow) els.sumGrossRow.hidden = !hasDisc;
+    if (els.sumDiscRow) els.sumDiscRow.hidden = !hasDisc;
+    if (els.sumGross) els.sumGross.textContent = fmt(t.gross) + '원';
+    if (els.sumDisc) els.sumDisc.textContent = fmt(t.discount) + '원';
+    if (els.sumDiscSpecies) els.sumDiscSpecies.textContent = String(t.discountedSpecies);
+  }
+
+  /* 견적서 행 안내: 10개 이상이면 '10% 할인' 태그 + 정가 → 할인가, 1~9개는 남은 수량 팁 */
+  function qiInfoHTML(it, q) {
+    var lc = lineCalc(it.price, q);
+    if (lc.discount > 0) {
+      return '<p class="qi-formula">' + fmt(it.price) + '원 × ' + q + '개</p>' +
+        '<p class="qi-disc"><span class="qbulk-tag">10% 할인</span><s>' + fmt(lc.gross) + '원</s> → <b>' + fmt(lc.net) + '원</b> <span class="qbulk-amt">-' + fmt(lc.discount) + '원</span></p>';
+    }
+    return '<p class="qi-formula">' + fmt(it.price) + '원 × ' + q + '개 = <b>' + fmt(lc.gross) + '원</b></p>' +
+      (q > 0 ? '<p class="qi-tip">' + (BULK_QTY_THRESHOLD - q) + '개 더 담으면 10% 할인</p>' : '');
+  }
+
+  function updateSheetLive(id, q) {
+    var t = totals();
+    syncSummary(t);
     var it = ITEM_MAP[id];
     if (it && q > 0 && els.qlist && els.qlist.querySelector) {
       var row = els.qlist.querySelector('.qi[data-qi="' + id + '"]');
       if (row) {
-        var f = row.querySelector('.qi-formula');
-        if (f) f.innerHTML = fmt(it.price) + '원 × ' + q + '개 = <b>' + fmt(it.price * q) + '원</b>';
+        var f = row.querySelector('.qi-info');
+        if (f) f.innerHTML = qiInfoHTML(it, q);
         var pb = row.querySelector ? row.querySelector('.sbtn.plus') : null;
         setPlusDisabled(pb, q);
       }
@@ -1197,9 +1284,21 @@ body.hasbar .foot { padding-bottom: 104px; }
     lines.push('현금영수증: ' + (ord.receipt ? '필요' : '불필요') + ' · 카드결제: ' + (ord.card ? '문의(인근 점포 안내)' : '해당 없음'));
     if (memo) lines.push('요청사항: ' + memo);
     entries.forEach(function (e) {
-      lines.push('- ' + e.it.name + ' × ' + e.n + ' = ' + fmt(e.it.price * e.n) + '원');
+      var lc = lineCalc(e.it.price, e.n);
+      if (lc.discount > 0) {
+        lines.push('- ' + e.it.name + ' × ' + e.n + ' = ' + fmt(lc.gross) + '원 → ' + fmt(lc.net) + '원 [10% 할인]');
+      } else {
+        lines.push('- ' + e.it.name + ' × ' + e.n + ' = ' + fmt(lc.gross) + '원');
+      }
     });
-    lines.push('총 ' + entries.length + '종 ' + fmt(t.qty) + '개 / 예상 합계 ' + fmt(t.total) + '원');
+    if (t.discount > 0) {
+      lines.push('총 ' + entries.length + '종 ' + fmt(t.qty) + '개');
+      lines.push('정가 합계 ' + fmt(t.gross) + '원');
+      lines.push('동일 상품 10개↑ 10% 할인: -' + fmt(t.discount) + '원');
+      lines.push('최종 예상 금액: ' + fmt(t.total) + '원');
+    } else {
+      lines.push('총 ' + entries.length + '종 ' + fmt(t.qty) + '개 / 예상 합계 ' + fmt(t.total) + '원');
+    }
     lines.push('※ 주문 가능 여부·재고 확인 후 회신 부탁드립니다.');
     return lines.join('\n');
   }
@@ -1212,8 +1311,8 @@ body.hasbar .foot { padding-bottom: 104px; }
     var entries = cartEntries();
     var t = totals();
     var body = entries.length ? buildSmsBody(entries, t) : '';
-    var lack = Math.max(0, MIN_ORDER_AMOUNT - t.total);
-    var canOrder = t.total >= MIN_ORDER_AMOUNT;
+    var lack = Math.max(0, MIN_ORDER_AMOUNT - t.gross);
+    var canOrder = t.gross >= MIN_ORDER_AMOUNT;
     els.quoteOut.textContent = body;
     els.smsBtn.setAttribute('href', smsHref(body));
     var smsOff = !entries.length || !canOrder;
@@ -1228,21 +1327,18 @@ body.hasbar .foot { padding-bottom: 104px; }
     if (lack > 0) {
       els.minBox.classList.remove('ok');
       els.minBox.classList.add('warn');
-      els.minBoxText.textContent = '최소 주문금액 ' + fmt(MIN_ORDER_AMOUNT) + '원입니다 · ' + fmt(lack) + '원 더 담아주세요';
+      els.minBoxText.textContent = '정가 기준 최소 ' + fmt(MIN_ORDER_AMOUNT) + '원 (' + fmt(lack) + '원 부족)';
     } else {
       els.minBox.classList.remove('warn');
       els.minBox.classList.add('ok');
-      els.minBoxText.textContent = '최소 주문금액(' + fmt(MIN_ORDER_AMOUNT) + '원) 충족 · 주문 가능';
+      els.minBoxText.textContent = '정가 기준 최소 주문금액(' + fmt(MIN_ORDER_AMOUNT) + '원) 충족 · 주문 가능';
     }
   }
 
   function renderSheet() {
     var entries = cartEntries();
     var t = totals();
-    els.sumSpecies.textContent = String(t.species);
-    els.sumQty.textContent = fmt(t.qty) + '개';
-    els.sumTotal.textContent = fmt(t.total) + '원';
-    els.avgUnit.textContent = t.qty > 0 ? fmt(Math.round(t.total / t.qty)) + '원' : '0원';
+    syncSummary(t);
     els.qEmpty.hidden = entries.length > 0;
     els.sheetFoot.hidden = entries.length === 0;
     if (!entries.length) {
@@ -1256,7 +1352,7 @@ body.hasbar .foot { padding-bottom: 104px; }
           '<span class="qthumb">' + tileImg(it, false) + '</span>' +
           '<div class="qi-main">' +
             '<p class="qi-name">' + esc(it.name) + '</p>' +
-            '<p class="qi-formula">' + fmt(it.price) + '원 × ' + e.n + '개 = <b>' + fmt(it.price * e.n) + '원</b></p>' +
+            '<div class="qi-info">' + qiInfoHTML(it, e.n) + '</div>' +
           '</div>' +
           '<div class="stepper sm">' +
             '<button type="button" class="sbtn minus" data-dec="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
@@ -1324,11 +1420,12 @@ body.hasbar .foot { padding-bottom: 104px; }
       '</div>' +
       '<p class="det-name">' + shortNameHTML(it.name) + '</p>' +
       '<p class="det-price">' + fmt(it.price) + '<small>원</small></p>' +
+      '<p class="det-bulk" id="detBulk"></p>' +
       '<div class="det-meta">' +
         '<div class="det-row"><span class="k">세부유형</span><span class="v">' + esc(it.subtype) + '</span></div>' +
         '<div class="det-row"><span class="k">바코드</span><span class="v">' + esc(it.barcode) + '</span></div>' +
       '</div>' +
-      '<div class="det-ctrl" id="detCtrl">' + ctrlHTML(it, qty) + '</div>' +
+      '<div class="det-ctrl" id="detCtrl">' + ctrlHTML(it, qty, true) + '</div>' +
       '<p class="limitnote" id="detLimit">1상품당 최대 99개까지 담을 수 있어요</p>' +
       status + quoteBtn +
       (it.detail ? '<a class="det-link" href="' + esc(it.detail) + '" target="_blank" rel="noopener">CU 공식 상세페이지 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>' : '');
@@ -1340,6 +1437,15 @@ body.hasbar .foot { padding-bottom: 104px; }
     els.detBody.innerHTML = detailBodyHTML(it, cart.get(id) || 0);
   }
 
+  function detBulkInfo(it, q) {
+    var lc = lineCalc(it.price, q);
+    if (q >= BULK_QTY_THRESHOLD) {
+      return { on: true, text: '10% 할인 적용 · 정가 ' + fmt(lc.gross) + '원 → ' + fmt(lc.net) + '원 (-' + fmt(lc.discount) + '원)' };
+    }
+    if (q > 0) return { on: false, text: (BULK_QTY_THRESHOLD - q) + '개 더 담으면 10% 할인' };
+    return { on: false, text: '동일 상품 ' + BULK_QTY_THRESHOLD + '개 이상 담으면 10% 할인' };
+  }
+
   function refreshDetailCtrl(skipEl) {
     if (!detailOpen || detailId === null) return;
     var it = ITEM_MAP[detailId];
@@ -1347,8 +1453,14 @@ body.hasbar .foot { padding-bottom: 104px; }
     var q = cart.get(detailId) || 0;
     var ctrl = document.getElementById('detCtrl');
     var inDet = skipEl && ctrl && ctrl.contains ? ctrl.contains(skipEl) : false;
-    if (ctrl && !inDet) ctrl.innerHTML = ctrlHTML(it, q);
+    if (ctrl && !inDet) ctrl.innerHTML = ctrlHTML(it, q, true);
     else if (ctrl && ctrl.querySelector) setPlusDisabled(ctrl.querySelector('.sbtn.plus'), q);
+    var db = document.getElementById('detBulk');
+    if (db) {
+      var dbInfo = detBulkInfo(it, q);
+      db.textContent = dbInfo.text;
+      if (db.classList) db.classList.toggle('on', dbInfo.on);
+    }
     var lim = document.getElementById('detLimit');
     if (lim) {
       if (q >= MAX_ITEM_QTY) { lim.classList.add('hit'); lim.textContent = '1상품당 최대 99개 · 최대 수량에 도달했어요'; }
@@ -1403,7 +1515,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   }
 
   function copyDone(ok) {
-    var below = totals().total < MIN_ORDER_AMOUNT;
+    var below = totals().gross < MIN_ORDER_AMOUNT;
     if (ok) {
       els.copyMsg.textContent = below
         ? '견적 문구를 복사했어요. 최소 5만원부터 주문 문자를 보낼 수 있어요.'
