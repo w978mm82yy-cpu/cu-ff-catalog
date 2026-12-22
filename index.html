@@ -278,6 +278,11 @@ body.hasbar .foot { padding-bottom: 104px; }
 .det-ctrl .sbtn { width: 52px; height: 52px; border-radius: 14px; }
 .det-ctrl .sbtn .glyph { width: 24px; height: 24px; }
 .det-ctrl .qn { font-size: 18px; }
+.det-status { margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; background: var(--lime-soft); color: var(--lime-ink); font-size: 13px; font-weight: 800; text-align: center; }
+@media (prefers-color-scheme: dark) { .det-status { color: #D9F99D; } }
+.det-quote { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin: 0 0 10px; border: 0; border-radius: 14px; background: var(--key); color: var(--onkey); font-size: 15px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out; }
+.det-quote:active { transform: scale(.98); }
+.det-quote:disabled, .det-quote[disabled] { opacity: .45; cursor: default; }
 .det-link { display: flex; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 50px; margin: 0; border-radius: 14px; background: var(--fill-2); color: var(--key); font-size: 14px; font-weight: 800; text-decoration: none; transition: transform .12s ease-out; }
 .det-link:active { transform: scale(.98); }
 @media (prefers-color-scheme: dark) { .det-link { color: #D9C8FB; } }
@@ -293,6 +298,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-minus" viewBox="0 0 24 24"><path d="M4 12h16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-home" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6.5 10.2V20h11v-9.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="hero">
@@ -421,6 +427,9 @@ body.hasbar .foot { padding-bottom: 104px; }
       <button type="button" id="detClose" class="iconbtn" aria-label="상품 상세 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </header>
     <div class="sheet-body det-body" id="detBody"></div>
+    <footer class="sheet-foot" id="detFoot">
+      <button type="button" id="detHomeBtn" class="homebtn" aria-label="상품 상세를 닫고 목록으로 돌아가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg>돌아가기</button>
+    </footer>
   </section>
 </div>
 
@@ -529,7 +538,9 @@ body.hasbar .foot { padding-bottom: 104px; }
     detWrap: document.getElementById('detWrap'),
     detScrim: document.getElementById('detScrim'),
     detClose: document.getElementById('detClose'),
-    detBody: document.getElementById('detBody')
+    detBody: document.getElementById('detBody'),
+    detFoot: document.getElementById('detFoot'),
+    detHomeBtn: document.getElementById('detHomeBtn')
   };
 
   /* ---------- image fallback: local thumb -> CU CDN url -> category label ---------- */
@@ -835,6 +846,12 @@ body.hasbar .foot { padding-bottom: 104px; }
   var detailId = null;
 
   function detailBodyHTML(it, qty) {
+    var tq = totals().qty;
+    var status = (qty > 0)
+      ? '<p class="det-status" id="detStatus" role="status" aria-live="polite">장바구니에 담겼습니다 (' + fmt(qty) + '개)</p>'
+      : '<p class="det-status" id="detStatus" role="status" aria-live="polite" hidden></p>';
+    var quoteBtn = '<button type="button" class="det-quote" id="detQuoteBtn" data-detquote="1"' +
+      (tq > 0 ? '' : ' disabled aria-disabled="true"') + '>견적서 보기 (' + fmt(tq) + '개)</button>';
     return '<div class="det-img">' +
         tileImg(it, true) +
         '<span class="ph-fb" hidden>' + esc(it.subtype) + '</span>' +
@@ -850,6 +867,7 @@ body.hasbar .foot { padding-bottom: 104px; }
         '<div class="det-row"><span class="k">바코드</span><span class="v">' + esc(it.barcode) + '</span></div>' +
       '</div>' +
       '<div class="det-ctrl" id="detCtrl">' + ctrlHTML(it, qty) + '</div>' +
+      status + quoteBtn +
       (it.detail ? '<a class="det-link" href="' + esc(it.detail) + '" target="_blank" rel="noopener">CU 공식 상세페이지 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>' : '');
   }
 
@@ -863,8 +881,22 @@ body.hasbar .foot { padding-bottom: 104px; }
     if (!detailOpen || detailId === null) return;
     var it = ITEM_MAP[detailId];
     if (!it) return;
+    var q = cart.get(detailId) || 0;
     var ctrl = document.getElementById('detCtrl');
-    if (ctrl) ctrl.innerHTML = ctrlHTML(it, cart.get(detailId) || 0);
+    if (ctrl) ctrl.innerHTML = ctrlHTML(it, q);
+    var st = document.getElementById('detStatus');
+    if (st) {
+      if (q > 0) { st.hidden = false; st.textContent = '장바구니에 담겼습니다 (' + fmt(q) + '개)'; }
+      else { st.hidden = true; st.textContent = ''; }
+    }
+    var dq = document.getElementById('detQuoteBtn');
+    if (dq) {
+      var tq = totals().qty;
+      dq.textContent = '견적서 보기 (' + fmt(tq) + '개)';
+      dq.disabled = tq <= 0;
+      if (tq > 0) dq.removeAttribute('disabled'); else dq.setAttribute('disabled', '');
+      dq.setAttribute('aria-disabled', tq > 0 ? 'false' : 'true');
+    }
   }
 
   function openDetail(id) {
@@ -924,7 +956,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   /* ---------- events ---------- */
   document.addEventListener('click', function (ev) {
     var target = ev.target;
-    var el = target && target.closest ? target.closest('[data-add],[data-inc],[data-dec],[data-tab],[data-open]') : null;
+    var el = target && target.closest ? target.closest('[data-add],[data-inc],[data-dec],[data-tab],[data-open],[data-detquote]') : null;
     if (!el) return;
     if (el.hasAttribute('data-add')) {
       var id1 = parseInt(el.getAttribute('data-add'), 10);
@@ -943,6 +975,10 @@ body.hasbar .foot { padding-bottom: 104px; }
       window.scrollTo(0, 0);
     } else if (el.hasAttribute('data-open')) {
       openDetail(parseInt(el.getAttribute('data-open'), 10));
+    } else if (el.hasAttribute('data-detquote')) {
+      if (el.hasAttribute('disabled') || el.getAttribute('aria-disabled') === 'true') return;
+      closeDetail();
+      openSheet();
     }
   });
 
@@ -985,6 +1021,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   els.qEmptyClose.addEventListener('click', closeSheet);
   els.detClose.addEventListener('click', closeDetail);
   els.detScrim.addEventListener('click', closeDetail);
+  els.detHomeBtn.addEventListener('click', closeDetail);
 
   els.wantWhen.value = ord.when;
   els.wantPlace.value = ord.place;
