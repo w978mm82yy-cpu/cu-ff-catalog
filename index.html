@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6B21A8">
+<title>CU 간편식 단체주문 카탈로그</title>
+<style>
+/* Look: CU's purple-and-lime convenience-store shelf — quiet lavender ground,
+   white product cards with real CU photos, purple key actions, lime NEW badges,
+   and a fixed bottom quote bar. Built for a phone held upright. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+  --ground: #F5F3FA; --card: #FFFFFF; --fill: #F1ECFA; --fill-2: #E7DFF6;
+  --text: #17131F; --quiet: #66607C; --faint: #9A94AE;
+  --key: #6B21A8; --key2: #7C3AED; --onkey: #FFFFFF;
+  --lime: #84CC16; --lime-ink: #1A2E05; --lime-soft: #ECFCCB;
+  --shadow: 0 10px 30px rgb(60 20 120 / .22);
+  --r-card: 20px; --r-md: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #120E1B; --card: #1E182C; --fill: #2A2240; --fill-2: #352B52;
+    --text: #F4F1FA; --quiet: #B7B0CA; --faint: #847D9D;
+    --key: #7C3AED; --key2: #8B5CF6; --onkey: #FFFFFF;
+    --lime: #A3E635; --lime-ink: #1A2E05; --lime-soft: #31400F;
+    --shadow: 0 10px 30px rgb(0 0 0 / .5);
+  }
+}
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; }
+body {
+  background: var(--ground); color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all; overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+body.noscroll { overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.glyph { width: 20px; height: 20px; display: inline-block; vertical-align: middle; flex: none; }
+
+/* ---------- hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%);
+  color: #fff;
+  padding: 16px 18px 18px;
+  padding-top: max(16px, env(safe-area-inset-top));
+}
+@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, #3B1D6B 0%, #5B21B6 100%); } }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cu { background: var(--lime); color: var(--lime-ink); font-weight: 800; font-size: 13px; letter-spacing: .5px; padding: 3px 8px; border-radius: 7px; }
+.hero-date { font-size: 12px; font-weight: 600; background: rgb(255 255 255 / .16); border-radius: 999px; padding: 4px 10px; }
+.hero h1 { margin: 10px 0 4px; font-size: 23px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; text-wrap: balance; }
+.hero-desc { margin: 0; font-size: 13px; color: rgb(255 255 255 / .9); }
+.hero-desc strong { color: #D9F99D; font-weight: 800; }
+.hero-src { margin: 7px 0 0; font-size: 11.5px; color: rgb(255 255 255 / .74); line-height: 1.45; }
+
+/* ---------- sticky category tabs ---------- */
+.tabbar { position: sticky; top: 0; z-index: 30; background: var(--ground); padding: 8px 0 6px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 14px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding: 0 13px; border: 0; border-radius: 999px;
+  background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 700;
+  cursor: pointer; transition: transform .12s ease-out, background-color .15s;
+}
+.tab:active { transform: scale(.97); }
+.tab .cnt { font-size: 11px; font-weight: 600; color: var(--quiet); }
+.tab.on { background: var(--key); color: var(--onkey); }
+.tab.on .cnt { color: rgb(255 255 255 / .78); }
+
+/* ---------- search & filter ---------- */
+.tools { padding: 2px 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.searchbox { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 14px; padding: 0 6px 0 12px; min-height: 46px; }
+.searchbox > .glyph { color: var(--quiet); }
+.searchbox input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; color: var(--text); padding: 11px 0; outline: none; }
+.searchbox input::placeholder { color: var(--faint); }
+.searchbox:focus-within { box-shadow: inset 0 0 0 2px var(--key2); }
+.iconbtn { width: 44px; height: 44px; border: 0; background: transparent; border-radius: 999px; display: grid; place-items: center; color: var(--quiet); cursor: pointer; transition: transform .12s ease-out; }
+.iconbtn:active { transform: scale(.94); }
+.filters { display: flex; gap: 8px; align-items: center; }
+.toggle {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 700; cursor: pointer;
+  transition: transform .12s ease-out, background-color .15s;
+}
+.toggle:active { transform: scale(.97); }
+.toggle .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); }
+.toggle.on { background: var(--lime-soft); color: var(--lime-ink); box-shadow: inset 0 0 0 1.5px var(--lime); }
+.sortwrap { position: relative; margin-left: auto; }
+.sortwrap select {
+  appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px;
+  background: var(--card); color: var(--text); height: 44px; padding: 0 34px 0 14px;
+  font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.sortwrap .glyph { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--quiet); width: 16px; height: 16px; }
+
+/* ---------- result line & grid ---------- */
+.resultline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 2px; font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+.resultline #rc { color: var(--text); font-size: 13px; font-weight: 700; }
+.grid { display: grid; gap: 12px; padding: 8px 14px 24px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+@media (max-width: 479px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.card { background: var(--card); border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.ph { position: relative; aspect-ratio: 1 / 1; background: #fff; overflow: hidden; }
+.ph img { position: absolute; left: 0; top: 0; width: 1200%; height: 800%; max-width: none; transform-origin: 0 0; display: block; }
+.ph-fb { position: absolute; inset: 0; display: grid; place-items: center; background: var(--fill); color: var(--key); font-weight: 800; font-size: 14px; }
+.badge-new { position: absolute; top: 8px; left: 8px; background: var(--lime); color: var(--lime-ink); font-size: 10.5px; font-weight: 800; letter-spacing: .03em; padding: 3px 7px; border-radius: 999px; line-height: 1.2; }
+.cbody { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.catline { margin: 0; display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--quiet); font-weight: 600; white-space: nowrap; overflow: hidden; }
+.catline span { overflow: hidden; text-overflow: ellipsis; }
+.catline i { width: 7px; height: 7px; border-radius: 50%; flex: none; display: inline-block; }
+.name { margin: 0; font-size: 13px; line-height: 1.32; font-weight: 700; letter-spacing: -0.01em; color: var(--text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.64em; }
+.pfx { color: var(--quiet); font-weight: 600; }
+.pricerow { margin: 0; }
+.price { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+.price small { font-size: 11.5px; font-weight: 600; color: var(--quiet); margin-left: 1px; }
+.ctrl { margin-top: auto; padding-top: 6px; }
+.addbtn { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--fill); color: var(--key);
+  font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+  transition: transform .12s ease-out, background-color .15s; }
+.addbtn:active { transform: scale(.97); background: var(--fill-2); }
+@media (prefers-color-scheme: dark) { .addbtn { color: #D9C8FB; } }
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.sbtn { width: 44px; height: 44px; border: 0; border-radius: 12px; display: grid; place-items: center; cursor: pointer; transition: transform .12s ease-out; }
+.sbtn:active { transform: scale(.93); }
+.sbtn.minus { background: var(--fill); color: var(--key); }
+.sbtn.plus { background: var(--key); color: var(--onkey); }
+@media (prefers-color-scheme: dark) { .sbtn.minus { color: #D9C8FB; } }
+.qn { flex: 1; text-align: center; font-size: 15px; font-weight: 800; }
+
+/* ---------- empty & footer ---------- */
+.empty { margin: 20px 14px; padding: 28px 16px; text-align: center; background: var(--card); border-radius: var(--r-card); color: var(--quiet); font-size: 13.5px; }
+.empty p { margin: 0 0 12px; }
+.empty button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--fill); color: var(--key); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.foot { padding: 4px 16px 28px; font-size: 11.5px; color: var(--faint); line-height: 1.5; }
+.foot p { margin: 0 0 3px; }
+body.hasbar .grid { padding-bottom: 40px; }
+body.hasbar .foot { padding-bottom: 104px; }
+
+/* ---------- fixed bottom quote bar ---------- */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; width: 100%; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--card); box-shadow: 0 -8px 28px rgb(40 10 90 / .16);
+  border-radius: 20px 20px 0 0; color: var(--text);
+  transition: transform .12s ease-out;
+}
+.bar:active { transform: scale(.985); }
+.bar-info { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.bar-count { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.bar-total { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.bar-go { flex: none; display: inline-flex; align-items: center; gap: 2px; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--key); color: var(--onkey); font-size: 15px; font-weight: 800; }
+
+/* ---------- quote sheet ---------- */
+.sheet-wrap { position: fixed; inset: 0; z-index: 60; }
+.scrim { position: absolute; inset: 0; background: rgb(20 12 40 / .5); opacity: 0; transition: opacity .2s ease-out; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 100%; max-width: 560px;
+  max-height: 88vh; display: flex; flex-direction: column;
+  background: var(--card); border-radius: 24px 24px 0 0; box-shadow: var(--shadow);
+  transform: translateY(24px); opacity: 0; transition: transform .22s ease-out, opacity .22s ease-out;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sheet-wrap.open .scrim { opacity: 1; }
+.sheet-wrap.open .sheet { transform: translateY(0); opacity: 1; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 10px 6px 20px; }
+.sheet-head h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+.sheet-body { overflow-y: auto; padding: 2px 16px 18px; -webkit-overflow-scrolling: touch; }
+.sheet-sub { margin: 0 0 10px; font-size: 12px; color: var(--quiet); }
+.qlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.qi { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 14px; padding: 8px 10px; }
+.qi .qthumb { width: 44px; height: 44px; flex: none; border-radius: 10px; overflow: hidden; background: #fff; position: relative; }
+.qi .qthumb img { position: absolute; left: 0; top: 0; width: 1200%; height: 800%; max-width: none; transform-origin: 0 0; display: block; }
+.qi-main { flex: 1; min-width: 0; }
+.qi-name { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.qi-formula { margin: 2px 0 0; font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.qi-formula b { color: var(--text); font-size: 12.5px; }
+.stepper.sm { flex: none; gap: 4px; }
+.stepper.sm .sbtn { width: 40px; height: 40px; border-radius: 10px; }
+.stepper.sm .qn { flex: none; width: 20px; font-size: 14px; }
+.qempty { margin: 8px 0; padding: 22px 10px; text-align: center; background: var(--fill); border-radius: 14px; color: var(--quiet); font-size: 13px; font-weight: 600; }
+.sum { margin-top: 12px; background: var(--fill); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.sum-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--quiet); font-weight: 600; }
+.sum-row b { color: var(--text); }
+.sum-grand { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 700; }
+.sum-grand strong { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--key); }
+@media (prefers-color-scheme: dark) { .sum-grand strong { color: #D9C8FB; } }
+.quote-label { margin: 14px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.ql-hint { font-weight: 500; color: var(--faint); font-size: 11.5px; }
+.quote-out { display: block; width: 100%; min-height: 96px; margin: 0; border: 0; border-radius: 14px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12.5px; line-height: 1.55; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: break-word; -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.note { margin: 8px 0 0; font-size: 11.5px; color: var(--faint); line-height: 1.45; }
+.ordinfo { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.ordfield { display: flex; flex-direction: column; gap: 4px; }
+.ordfield > span { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.ordfield > span em { font-style: normal; font-weight: 500; color: var(--faint); font-size: 11.5px; }
+.ordfield input { width: 100%; min-height: 46px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 15px; padding: 0 12px; outline: none; }
+.ordfield input::placeholder { color: var(--faint); }
+.ordfield input:focus { box-shadow: inset 0 0 0 2px var(--key2); }
+.sheet-actions { display: flex; gap: 8px; margin-top: 12px; }
+.ghost { flex: none; min-height: 50px; padding: 0 14px; border: 0; border-radius: 14px; background: var(--fill); color: var(--quiet); font-size: 13px; font-weight: 700; cursor: pointer; }
+.ghost:disabled { opacity: .45; }
+.primary { flex: 1; min-height: 50px; border: 0; border-radius: 14px; background: var(--key); color: var(--onkey); font-size: 15.5px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out; }
+.primary:disabled { opacity: .45; }
+.primary:active { transform: scale(.98); }
+.secondary { flex: 1; min-height: 50px; padding: 0 14px; border: 0; border-radius: 14px; background: var(--fill-2); color: var(--key); font-size: 14px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out; }
+.secondary:disabled { opacity: .45; }
+.secondary:active { transform: scale(.98); }
+@media (prefers-color-scheme: dark) { .secondary { color: #D9C8FB; } }
+.smscta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 100%; min-height: 58px; margin-top: 12px; padding: 8px 14px; border-radius: 16px; background: var(--lime); color: var(--lime-ink); text-decoration: none; cursor: pointer; transition: transform .12s ease-out; }
+.smscta:active { transform: scale(.98); }
+.smscta.disabled { opacity: .45; pointer-events: none; }
+.smscta-main { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.smscta-sub { font-size: 12px; font-weight: 700; opacity: .78; }
+.smsnote { margin: 6px 0 0; font-size: 11.5px; color: var(--quiet); line-height: 1.45; text-align: center; }
+.copymsg { margin: 8px 0 0; font-size: 12px; font-weight: 600; min-height: 1.2em; color: var(--quiet); }
+.copymsg.ok { color: #15803D; }
+.copymsg.warn { color: #B45309; }
+@media (prefers-color-scheme: dark) { .copymsg.ok { color: #86EFAC; } .copymsg.warn { color: #FCD34D; } }
+
+/* ---------- product detail sheet ---------- */
+.ph[data-open], .name[data-open] { cursor: pointer; }
+.ph:active, .name:active { opacity: .92; }
+.det-body { padding-top: 0; }
+.det-img { position: relative; width: 100%; max-width: 320px; margin: 0 auto 12px; aspect-ratio: 1 / 1; background: #fff; border-radius: 18px; overflow: hidden; }
+.det-img img { position: absolute; left: 0; top: 0; width: 1200%; height: 800%; max-width: none; transform-origin: 0 0; display: block; }
+.det-img .ph-fb { font-size: 16px; }
+.det-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.det-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.3; }
+.det-badge.cat { background: var(--fill); color: var(--key); }
+.det-badge.new { background: var(--lime); color: var(--lime-ink); letter-spacing: .03em; }
+@media (prefers-color-scheme: dark) { .det-badge.cat { color: #D9C8FB; } }
+.det-name { margin: 0 0 4px; font-size: 19px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; }
+.det-price { margin: 0 0 12px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.det-price small { font-size: 13px; font-weight: 600; color: var(--quiet); margin-left: 1px; }
+.det-meta { margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: var(--fill); display: flex; flex-direction: column; gap: 6px; }
+.det-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; }
+.det-row .k { color: var(--quiet); font-weight: 600; flex: none; }
+.det-row .v { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.det-ctrl { margin: 0 0 12px; }
+.det-ctrl .addbtn { min-height: 52px; font-size: 15px; }
+.det-ctrl .sbtn { width: 52px; height: 52px; border-radius: 14px; }
+.det-ctrl .qn { font-size: 18px; }
+.det-link { display: flex; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 50px; margin: 0; border-radius: 14px; background: var(--fill-2); color: var(--key); font-size: 14px; font-weight: 800; text-decoration: none; transition: transform .12s ease-out; }
+.det-link:active { transform: scale(.98); }
+@media (prefers-color-scheme: dark) { .det-link { color: #D9C8FB; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <span class="cu">CU</span>
+    <span class="hero-date">2026-12-22 기준</span>
+  </div>
+  <h1>간편식 단체주문 카탈로그</h1>
+  <p class="hero-desc">사진으로 고르고 수량만 담으면 <strong>30초 견적서</strong> 완성</p>
+  <p class="hero-src">CU 공식 홈페이지(간편식사) 252개 상품 기준 · 실제 점포 재고/발주 가능 여부는 주문 전 확인</p>
+</header>
+
+<nav class="tabbar" aria-label="카테고리">
+  <div class="tabs" id="tabs" role="tablist"></div>
+</nav>
+
+<section class="tools" aria-label="검색과 정렬">
+  <div class="searchbox">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+    <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품명·바코드 검색 (예: 김밥, 딸기)" aria-label="상품명 검색">
+    <button type="button" id="qClear" class="iconbtn" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+  </div>
+  <div class="filters">
+    <button type="button" id="btnNew" class="toggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>신상품만</button>
+    <span class="sortwrap">
+      <select id="sort" aria-label="정렬 방식">
+        <option value="recent">최신순</option>
+        <option value="low">낮은 가격순</option>
+        <option value="high">높은 가격순</option>
+      </select>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+    </span>
+  </div>
+</section>
+
+<main>
+  <div class="resultline"><span id="rc">상품 252개</span><span>2026-12-22 기준 · 판매가</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p id="emptyMsg">조건에 맞는 상품이 없어요</p>
+    <button type="button" id="resetFilter">필터 초기화</button>
+  </div>
+</main>
+
+<footer class="foot">
+  <p><b>출처</b> CU 공식 홈페이지 cu.bgfretail.com · 간편식사 252개(도시락·삼각김밥·김밥·샌드위치·햄버거 227개 + 기타 간편식 25개)</p>
+  <p>2026-12-22 기준 판매가 · 실제 점포 재고/발주 가능 여부는 주문 전 확인하세요.</p>
+</footer>
+
+<button type="button" id="bar" class="bar" hidden aria-label="선택 상품 견적서 열기">
+  <span class="bar-info">
+    <span class="bar-count" id="barCount">선택 0종 · 0개</span>
+    <span class="bar-total" id="barTotal">0원</span>
+  </span>
+  <span class="bar-go">견적서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+</button>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="scrim" id="scrim"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header class="sheet-head">
+      <h2 id="sheetTitle">단체주문 예상 견적서</h2>
+      <button type="button" id="closeSheet" class="iconbtn" aria-label="견적서 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </header>
+    <div class="sheet-body">
+      <p class="sheet-sub">2026-12-22 CU 공식 홈페이지 판매가 기준 · 실제 점포 재고/발주 가능 여부는 주문 전 확인</p>
+      <ul class="qlist" id="qlist"></ul>
+      <p class="qempty" id="qEmpty" hidden>아직 담은 상품이 없어요.<br>목록에서 + 담기를 눌러 상품을 담아 주세요.</p>
+
+      <div class="sum">
+        <div class="sum-row"><span>담은 상품</span><span><b id="sumSpecies">0</b>종 · <b id="sumQty">0개</b></span></div>
+        <div class="sum-row"><span>개당 평균 단가</span><span><b id="avgUnit">0원</b></span></div>
+        <div class="sum-grand"><span>총 예상 금액</span><strong id="sumTotal">0원</strong></div>
+      </div>
+
+      <div class="ordinfo">
+        <label class="ordfield" for="wantWhen">
+          <span>희망 수령일·시간 <em>(선택 입력)</em></span>
+          <input id="wantWhen" type="text" autocomplete="off" enterkeyhint="done" placeholder="예) 12/26 오전 9시">
+        </label>
+        <label class="ordfield" for="wantNote">
+          <span>수령 점포 / 요청사항 <em>(선택 입력)</em></span>
+          <input id="wantNote" type="text" autocomplete="off" enterkeyhint="done" placeholder="예) 창원OO점 픽업, 봉투 요청">
+        </label>
+      </div>
+
+      <p class="quote-label">주문 문자 문구 <span class="ql-hint">(길게 눌러 전체 선택 → 복사 가능)</span></p>
+      <pre id="quoteOut" class="quote-out" aria-label="주문 문자 문구 (길게 눌러 복사)"></pre>
+
+      <div class="sheet-actions">
+        <button type="button" id="clearBtn" class="ghost">담은 상품 비우기</button>
+        <button type="button" id="copyBtn" class="secondary">문구 복사</button>
+      </div>
+      <p class="copymsg" id="copyMsg" role="status"></p>
+
+      <a id="smsBtn" class="smscta disabled" href="sms:01051811152" aria-disabled="true">
+        <span class="smscta-main">주문 문자로 보내기</span>
+        <span class="smscta-sub">010-5181-1152 · 주문 문의 문자 앱 열기</span>
+      </a>
+      <p class="smsnote">위 버튼을 누르면 문자 앱이 열리며, [보내기]를 눌러야 주문 문의가 전달됩니다.</p>
+      <p class="note">※ 이 견적은 CU 공식 홈페이지 판매가 기준의 예상 금액입니다. 실제 점포 재고·발주 가능 여부와 최종 금액은 매장에 확인해 주세요.</p>
+    </div>
+  </section>
+</div>
+
+<div class="sheet-wrap" id="detWrap" hidden>
+  <div class="scrim" id="detScrim"></div>
+  <section class="sheet det-sheet" role="dialog" aria-modal="true" aria-labelledby="detTitle">
+    <header class="sheet-head">
+      <h2 id="detTitle">상품 상세</h2>
+      <button type="button" id="detClose" class="iconbtn" aria-label="상품 상세 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </header>
+    <div class="sheet-body det-body" id="detBody"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = [{"i":0,"c":"샌드위치","s":"샌드위치","n":"샌)스스스두바이샌드","p":4700,"w":1,"b":"8809895790933","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895790933.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29076"},{"i":1,"c":"샌드위치","s":"샌드위치","n":"샌)스스스딸기샌드","p":3800,"w":1,"b":"8809895791138","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791138.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29040"},{"i":2,"c":"도시락","s":"도시락","n":"도)감자크런치닭강정","p":5900,"w":1,"b":"8809655892938","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892938.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29039"},{"i":3,"c":"김밥","s":"김밥","n":"김)오징어튀김김밥","p":3400,"w":1,"b":"8801771305859","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305859.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29038"},{"i":4,"c":"햄버거","s":"햄버거","n":"햄)불갈비모짜렐라버거","p":3600,"w":1,"b":"8800387754433","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387754433.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29035"},{"i":5,"c":"기타 간편식","s":"면류","n":"면)빅리치토마토파스타","p":5600,"w":1,"b":"8800348946341","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946341.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29034"},{"i":6,"c":"샌드위치","s":"샌드위치","n":"샌)로메인햄에그샌드","p":3400,"w":1,"b":"8801068945690","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068945690.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29001"},{"i":7,"c":"삼각김밥","s":"삼각김밥","n":"삼)숯불향치킨삼각","p":1400,"w":1,"b":"8800387754396","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387754396.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28995"},{"i":8,"c":"도시락","s":"도시락","n":"도)리얼콘치즈돈까스","p":7900,"w":1,"b":"8809655892914","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892914.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28988"},{"i":9,"c":"도시락","s":"도시락","n":"도)유린기마라제육더블","p":5600,"w":1,"b":"8809196622575","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196622575.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28987"},{"i":10,"c":"햄버거","s":"햄버거","n":"햄)귀칼아카자눈꽃치즈","p":3800,"w":1,"b":"8801068945911","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068945911.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28985"},{"i":11,"c":"햄버거","s":"햄버거","n":"햄)귀칼카이가쿠스테이크","p":3800,"w":1,"b":"8801068945898","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068945898.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28984"},{"i":12,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)핫허니매콤닭강정","p":1900,"w":1,"b":"8800387754341","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387754341.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28982"},{"i":13,"c":"김밥","s":"김밥","n":"김)고추장삼겹살김밥","p":3700,"w":1,"b":"8800271907730","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907730.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28980"},{"i":14,"c":"도시락","s":"도시락","n":"도)핫허니닭강정","p":5900,"w":1,"b":"8809655892891","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892891.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28968"},{"i":15,"c":"햄버거","s":"햄버거","n":"햄)핫허니통치킨버거","p":3800,"w":1,"b":"8801771305804","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305804.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28955"},{"i":16,"c":"햄버거","s":"햄버거","n":"햄)나쵸치즈롱버거","p":3900,"w":1,"b":"8800361441953","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441953.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28943"},{"i":17,"c":"기타 간편식","s":"면류","n":"면)치킨크림커리파스타","p":5300,"w":1,"b":"8800348946259","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946259.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28942"},{"i":18,"c":"도시락","s":"도시락","n":"도)두툼함박마제소밥","p":5000,"w":1,"b":"8800271907679","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907679.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28941"},{"i":19,"c":"삼각김밥","s":"주먹밥·밥바","n":"주)원형햄참치계란볶음밥","p":2100,"w":1,"b":"8800271907587","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907587.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28940"},{"i":20,"c":"기타 간편식","s":"샐러드","n":"샐)윈터리스샐러드","p":4900,"w":1,"b":"8800247191552","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800247191552.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28939"},{"i":21,"c":"샌드위치","s":"샌드위치","n":"샌)스스스우유크림샌드","p":3800,"w":1,"b":"8809895791138","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791138.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28933"},{"i":22,"c":"삼각김밥","s":"주먹밥·밥바","n":"주)원형떡갈비전주비빔밥","p":2100,"w":1,"b":"8801771305767","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305767.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28929"},{"i":23,"c":"도시락","s":"도시락","n":"도)콰트로안주플래터","p":6500,"w":1,"b":"8801771038290","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771038290.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28928"},{"i":24,"c":"기타 간편식","s":"샐러드","n":"샐)퀴노아닭가슴살계란샐","p":3900,"w":1,"b":"8801068946772","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946772.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28927"},{"i":25,"c":"김밥","s":"김밥","n":"김)핫허니양념치킨김밥","p":3600,"w":1,"b":"8800387754297","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387754297.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28924"},{"i":26,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)제주흑돼지두루치기","p":1800,"w":1,"b":"8800387754259","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387754259.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28923"},{"i":27,"c":"샌드위치","s":"샌드위치","n":"샌)햄치즈에그클럽샌드","p":3600,"w":1,"b":"8800387754181","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387754181.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28922"},{"i":28,"c":"샌드위치","s":"샌드위치","n":"샌)타코치폴레살사포크랩","p":4200,"w":1,"b":"8800247191446","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800247191446.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28921"},{"i":29,"c":"도시락","s":"도시락","n":"도)마르게리따화덕피자","p":5300,"w":1,"b":"8809655892877","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892877.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28907"},{"i":30,"c":"도시락","s":"도시락","n":"도)멕시칸파히타플래터","p":6500,"w":1,"b":"8801771038344","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771038344.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28893"},{"i":31,"c":"햄버거","s":"햄버거","n":"햄)직화홀릭매콤버거","p":3700,"w":1,"b":"8800361441519","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441519.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28883"},{"i":32,"c":"샌드위치","s":"겟모닝 샌드위치","n":"겟모닝)멜팅햄에그샌드","p":3800,"w":1,"b":"8800348946228","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946228.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28882"},{"i":33,"c":"기타 간편식","s":"샐러드","n":"샐)계란&콘참치샐러드","p":4700,"w":1,"b":"8800247191477","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800247191477.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28879"},{"i":34,"c":"기타 간편식","s":"핫도그","n":"핫)트레일러핫도그","p":3800,"w":1,"b":"8801068946413","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946413.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28876"},{"i":35,"c":"기타 간편식","s":"샐러드","n":"샐)홈파티리스샐러드","p":5000,"w":1,"b":"8801068946376","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946376.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28875"},{"i":36,"c":"기타 간편식","s":"면류","n":"면)고기듬뿍알리오올리오","p":5300,"w":1,"b":"8800348945313","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348945313.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28873"},{"i":37,"c":"김밥","s":"김밥","n":"김)미니불고기유부2입","p":1900,"w":1,"b":"8800271907624","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907624.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28871"},{"i":38,"c":"샌드위치","s":"샌드위치","n":"샌)타코치폴레살사치킨랩","p":3900,"w":1,"b":"8800247191439","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800247191439.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28870"},{"i":39,"c":"기타 간편식","s":"핫도그","n":"핫)고추장제육핫도그","p":3900,"w":1,"b":"8800387754020","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387754020.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28864"},{"i":40,"c":"샌드위치","s":"샌드위치","n":"샌)호밀에그올리브페퍼","p":4200,"w":1,"b":"8800387754068","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387754068.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28833"},{"i":41,"c":"햄버거","s":"햄버거","n":"햄)이건가요버거","p":3600,"w":1,"b":"8800348945580","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348945580.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28831"},{"i":42,"c":"기타 간편식","s":"샐러드","n":"샐)구운닭가슴살&푸실리","p":4700,"w":1,"b":"8800247191484","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800247191484.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28830"},{"i":43,"c":"샌드위치","s":"샌드위치","n":"샌)크림치즈햄토마토샌드","p":4400,"w":1,"b":"8809895791374","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791374.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28825"},{"i":44,"c":"햄버거","s":"햄버거","n":"햄)빅모짜아메리칸버거","p":3900,"w":1,"b":"8801771305729","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305729.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28821"},{"i":45,"c":"김밥","s":"김밥","n":"김)수향미장조림김밥","p":3500,"w":1,"b":"8801771305675","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305675.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28820"},{"i":46,"c":"기타 간편식","s":"샐러드","n":"샐)더블치즈고구마샐러드","p":3900,"w":1,"b":"8801068946369","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946369.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28818"},{"i":47,"c":"기타 간편식","s":"면류","n":"면)에그함박토마토파스타","p":5300,"w":1,"b":"8800348945139","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348945139.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28816"},{"i":48,"c":"기타 간편식","s":"샐러드","n":"샐)멕시칸닭가슴살포케샐","p":8900,"w":1,"b":"8800247191286","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800247191286.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28815"},{"i":49,"c":"도시락","s":"도시락","n":"도)깐풍기가지탕수","p":5900,"w":1,"b":"8809655892839","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892839.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28798"},{"i":50,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)튀김어묵닭갈비","p":1900,"w":1,"b":"8801771038252","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771038252.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28791"},{"i":51,"c":"샌드위치","s":"샌드위치","n":"샌)타코풀드포크화덕샌드","p":4500,"w":1,"b":"8800387753931","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753931.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28777"},{"i":52,"c":"햄버거","s":"햄버거","n":"햄)직화홀릭데리버거","p":3700,"w":1,"b":"8800361441472","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441472.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28775"},{"i":53,"c":"샌드위치","s":"샌드위치","n":"샌)밤크림샌드위치","p":3400,"w":1,"b":"8801068945638","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068945638.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28763"},{"i":54,"c":"김밥","s":"김밥","n":"김)고구마치즈돈까스김밥","p":3600,"w":1,"b":"8800387753870","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753870.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28762"},{"i":55,"c":"도시락","s":"도시락","n":"도)덕연이딸원이간장찜닭","p":5900,"w":1,"b":"8800387753627","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753627.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28761"},{"i":56,"c":"기타 간편식","s":"면류","n":"면)새우튀김투움바파스타","p":5300,"w":1,"b":"8800348945337","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348945337.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28760"},{"i":57,"c":"샌드위치","s":"샌드위치","n":"샌)반숙란계란마요샌드","p":3800,"w":1,"b":"8800387753733","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753733.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28741"},{"i":58,"c":"김밥","s":"김밥","n":"김)불고기전주비빔밥김밥","p":3600,"w":1,"b":"8800387753658","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753658.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28740"},{"i":59,"c":"햄버거","s":"햄버거","n":"햄)옛날돈까스버거","p":3800,"w":1,"b":"8800361441595","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441595.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28738"},{"i":60,"c":"샌드위치","s":"샌드위치","n":"샌)타코풀드포크치즈샌드","p":4000,"w":1,"b":"8800348945146","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348945146.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28737"},{"i":61,"c":"샌드위치","s":"샌드위치","n":"샌)멜팅치즈반반토스트","p":3900,"w":1,"b":"8809895794221","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895794221.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28732"},{"i":62,"c":"도시락","s":"도시락","n":"도)덕연이딸원이김치제육","p":5900,"w":1,"b":"8809196622438","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196622438.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28730"},{"i":63,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)수향미제육불고기","p":1900,"w":1,"b":"8800387753801","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753801.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28728"},{"i":64,"c":"햄버거","s":"햄버거","n":"햄)딥치즈갈릭함박버거","p":4200,"w":1,"b":"8800387753696","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753696.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28727"},{"i":65,"c":"도시락","s":"도시락","n":"도)중식한상팔보채","p":5900,"w":1,"b":"8800348945122","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348945122.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28725"},{"i":66,"c":"도시락","s":"도시락","n":"도)찍먹버팔로윙감자","p":5500,"w":1,"b":"8809655892792","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892792.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28707"},{"i":67,"c":"샌드위치","s":"겟모닝 샌드위치","n":"겟모닝)브리오슈베이컨","p":3300,"w":1,"b":"8801068945935","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068945935.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28699"},{"i":68,"c":"샌드위치","s":"샌드위치","n":"샌)살라미모짜화덕샌드","p":4500,"w":1,"b":"8800387753061","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753061.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28693"},{"i":69,"c":"김밥","s":"김밥","n":"김)콘참치에그반반유부","p":4300,"w":1,"b":"8800271907532","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907532.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28689"},{"i":70,"c":"기타 간편식","s":"면류","n":"면)치즈오븐스파게티","p":3900,"w":1,"b":"8809655892754","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892754.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28683"},{"i":71,"c":"삼각김밥","s":"주먹밥·밥바","n":"주)딥치즈양념치킨밥바","p":2300,"w":1,"b":"8801771038207","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771038207.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28680"},{"i":72,"c":"햄버거","s":"햄버거","n":"햄)더블업불고기치즈버거","p":3200,"w":1,"b":"8801068945140","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068945140.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28679"},{"i":73,"c":"햄버거","s":"햄버거","n":"햄)멜팅불고기머쉬룸버거","p":3900,"w":1,"b":"8800387753306","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753306.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28678"},{"i":74,"c":"기타 간편식","s":"샐러드","n":"샐)치킨텐더&감자무스샐","p":4700,"w":1,"b":"8800247191422","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800247191422.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28675"},{"i":75,"c":"도시락","s":"도시락","n":"도)콰트로닭강정팩","p":9900,"w":1,"b":"8809655892778","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892778.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28656"},{"i":76,"c":"도시락","s":"도시락","n":"도)모둠카츠버섯불백더블","p":5500,"w":1,"b":"8801771038153","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771038153.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28642"},{"i":77,"c":"삼각김밥","s":"주먹밥·밥바","n":"주)멜팅치즈닭갈비밥바","p":2800,"w":1,"b":"8800387753252","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753252.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28627"},{"i":78,"c":"김밥","s":"김밥","n":"김)멜팅체다치즈불닭","p":3300,"w":1,"b":"8800387752989","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752989.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28626"},{"i":79,"c":"샌드위치","s":"샌드위치","n":"샌)멜팅콘치즈갈릭토스트","p":3600,"w":1,"b":"8809895791251","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791251.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28615"},{"i":80,"c":"도시락","s":"도시락","n":"도)뚝배기묵은지닭볶음탕","p":6000,"w":1,"b":"8801771038108","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771038108.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28612"},{"i":81,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)튀김어묵참치마요","p":1800,"w":1,"b":"8800387753207","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753207.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28609"},{"i":82,"c":"햄버거","s":"햄버거","n":"햄)딥치즈양념통치킨버거","p":4500,"w":1,"b":"8800387753153","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753153.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28608"},{"i":83,"c":"기타 간편식","s":"핫도그","n":"핫)버라이어티핫도그팩","p":9500,"w":1,"b":"8800361441632","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441632.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28606"},{"i":84,"c":"기타 간편식","s":"면류","n":"면)돈까스듬뿍청양크림면","p":5300,"w":1,"b":"8800348944965","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348944965.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28605"},{"i":85,"c":"김밥","s":"김밥","n":"김)김천고추잡채김밥","p":3600,"w":1,"b":"8800271907402","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907402.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28602"},{"i":86,"c":"기타 간편식","s":"샐러드","n":"샐)허니리코타&방토샐","p":4700,"w":1,"b":"8800247191415","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800247191415.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28601"},{"i":87,"c":"도시락","s":"도시락","n":"도)제육볶음미트볼트리플","p":5900,"w":0,"b":"8809196622322","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196622322.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28568"},{"i":88,"c":"김밥","s":"김밥","n":"김)딥핑불제육김밥","p":4200,"w":0,"b":"8801771305521","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305521.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28566"},{"i":89,"c":"햄버거","s":"햄버거","n":"햄)제스티치폴레버거","p":4300,"w":0,"b":"8801068944655","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068944655.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28551"},{"i":90,"c":"샌드위치","s":"샌드위치","n":"샌)모타델라햄치즈샌드","p":3700,"w":0,"b":"8800387753023","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387753023.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28546"},{"i":91,"c":"김밥","s":"김밥","n":"김)한조고커스텀유부","p":4500,"w":0,"b":"8800387752842","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752842.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28545"},{"i":92,"c":"햄버거","s":"햄버거","n":"햄)고추마요더블버거","p":3500,"w":0,"b":"8800361441199","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441199.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28540"},{"i":93,"c":"삼각김밥","s":"삼각김밥","n":"삼)계란볶음밥제육","p":1400,"w":0,"b":"8800271907440","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907440.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28537"},{"i":94,"c":"도시락","s":"도시락","n":"도)딥핑치즈맵닭강정","p":5900,"w":0,"b":"8809655892716","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892716.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28532"},{"i":95,"c":"햄버거","s":"햄버거","n":"햄)멜팅통모짜떡갈비버거","p":4000,"w":0,"b":"8801771305484","im":"img/sheet0.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305484.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28531"},{"i":96,"c":"샌드위치","s":"샌드위치","n":"샌)칠리치킨치아바타","p":4500,"w":0,"b":"8800348943586","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348943586.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28527"},{"i":97,"c":"김밥","s":"김밥","n":"김)김천호두마요제육김밥","p":3600,"w":0,"b":"8800271907365","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907365.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28526"},{"i":98,"c":"도시락","s":"도시락","n":"도)유부초밥햄볶음밥콤보","p":5500,"w":0,"b":"8800271907327","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907327.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28525"},{"i":99,"c":"도시락","s":"도시락","n":"도)제육나물비빔밥","p":5000,"w":0,"b":"8801771037958","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037958.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28475"},{"i":100,"c":"김밥","s":"겟모닝 꼬마김밥","n":"겟모닝)참치리챔반반꼬마","p":3400,"w":0,"b":"8800387752927","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752927.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28465"},{"i":101,"c":"햄버거","s":"햄버거","n":"햄)와규스테이크버거","p":3500,"w":0,"b":"8800361441113","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441113.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28464"},{"i":102,"c":"샌드위치","s":"샌드위치","n":"샌)페퍼로니햄치아바타","p":4500,"w":0,"b":"8800348943746","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348943746.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28463"},{"i":103,"c":"샌드위치","s":"겟모닝 샌드위치","n":"겟모닝)에그햄치즈탑샌드","p":3800,"w":0,"b":"8809895791299","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791299.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28455"},{"i":104,"c":"김밥","s":"김밥","n":"김)김천오삼이반반김밥","p":3700,"w":0,"b":"8809196622278","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196622278.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28454"},{"i":105,"c":"햄버거","s":"햄버거","n":"햄)타르타르통새우버거","p":4200,"w":0,"b":"8801771305446","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305446.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28453"},{"i":106,"c":"삼각김밥","s":"삼각김밥","n":"삼)참치마요듀오더블","p":2200,"w":0,"b":"8801771038009","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771038009.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28452"},{"i":107,"c":"햄버거","s":"햄버거","n":"햄)더블업불고기데리버거","p":3200,"w":0,"b":"8801068945164","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068945164.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28451"},{"i":108,"c":"도시락","s":"도시락","n":"도)뚝배기불고기정식","p":5900,"w":0,"b":"8800387752798","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752798.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28449"},{"i":109,"c":"샌드위치","s":"샌드위치","n":"샌)대만식땅콩크림샌드","p":3200,"w":0,"b":"8809895791619","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791619.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28433"},{"i":110,"c":"도시락","s":"도시락","n":"도)치즈매콤닭강정감자","p":6300,"w":0,"b":"8809655892693","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892693.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28429"},{"i":111,"c":"삼각김밥","s":"삼각김밥","n":"삼)매콤통돈까스삼각","p":1400,"w":0,"b":"8801771037859","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037859.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28418"},{"i":112,"c":"김밥","s":"김밥","n":"김)수향미기본김밥","p":3300,"w":0,"b":"8800271907273","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907273.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28402"},{"i":113,"c":"도시락","s":"도시락","n":"도)리얼치즈고구마돈까스","p":7900,"w":0,"b":"8809655892679","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892679.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28394"},{"i":114,"c":"삼각김밥","s":"삼각김밥","n":"삼)스팸김치볶음밥삼각","p":1400,"w":0,"b":"8809196622223","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196622223.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28393"},{"i":115,"c":"김밥","s":"김밥","n":"김)미니유부가라아게콤보","p":2900,"w":0,"b":"8801771037804","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037804.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28389"},{"i":116,"c":"샌드위치","s":"샌드위치","n":"샌)치폴레닭가슴살샌드","p":3300,"w":0,"b":"8800387752743","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752743.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28385"},{"i":117,"c":"햄버거","s":"햄버거","n":"햄)치킨마요롱버거","p":3900,"w":0,"b":"8800361441359","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441359.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28383"},{"i":118,"c":"도시락","s":"도시락","n":"도)돈까스쏘야더블정식","p":5500,"w":0,"b":"8809196622124","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196622124.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28352"},{"i":119,"c":"삼각김밥","s":"주먹밥·밥바","n":"주)너비아니전주비빔밥바","p":2600,"w":0,"b":"8801771037750","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037750.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28341"},{"i":120,"c":"햄버거","s":"햄버거","n":"햄)더블업숯불불고기버거","p":3200,"w":0,"b":"8801068945188","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068945188.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28332"},{"i":121,"c":"햄버거","s":"햄버거","n":"햄)스파이시마요치킨버거","p":4200,"w":0,"b":"8800387752606","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752606.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28303"},{"i":122,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)수향미소불고기","p":2100,"w":0,"b":"8800271907174","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907174.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28300"},{"i":123,"c":"김밥","s":"김밥","n":"김)수향미소불고기김밥","p":3800,"w":0,"b":"8800271907044","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271907044.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28299"},{"i":124,"c":"도시락","s":"도시락","n":"도)알뜰한끼햄너겟정식","p":4900,"w":0,"b":"8801771037705","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037705.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28269"},{"i":125,"c":"도시락","s":"도시락","n":"도)제육볶음돈까스더블","p":5500,"w":0,"b":"8809196622070","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196622070.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28251"},{"i":126,"c":"삼각김밥","s":"삼각김밥","n":"삼)스페셜트리플삼각","p":3500,"w":0,"b":"8801771037521","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037521_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28245"},{"i":127,"c":"김밥","s":"김밥","n":"김)밥도둑묵은지스팸","p":3500,"w":0,"b":"8800387752460","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752460.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28228"},{"i":128,"c":"햄버거","s":"햄버거","n":"햄)와규오리지널버거","p":3500,"w":0,"b":"8800361441151","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441151.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28226"},{"i":129,"c":"김밥","s":"김밥","n":"김)레벨업햄참치제주","p":3700,"w":0,"b":"8800387752026","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752026.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28219"},{"i":130,"c":"도시락","s":"도시락","n":"도)크카당맛있당정식","p":5700,"w":0,"b":"8800271906863","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906863.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28207"},{"i":131,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)참치전주빅더블","p":3200,"w":0,"b":"8800387752323","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752323_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28176"},{"i":132,"c":"샌드위치","s":"샌드위치","n":"샌)호밀햄치즈치킨반반","p":3300,"w":0,"b":"8800271906900","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906900.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28174"},{"i":133,"c":"도시락","s":"도시락","n":"도)함박한입돈까스더블","p":5300,"w":0,"b":"8809196622025","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196622025.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28169"},{"i":134,"c":"샌드위치","s":"샌드위치","n":"샌)루꼴라잠봉화덕샌드","p":4500,"w":0,"b":"8800387751883","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751883.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28163"},{"i":135,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)레벨업햄참치카레","p":1900,"w":0,"b":"8800271906948","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906948_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28159"},{"i":136,"c":"삼각김밥","s":"삼각김밥","n":"삼)베스트트리플삼각","p":3500,"w":0,"b":"8801771037422","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037422_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28127"},{"i":137,"c":"도시락","s":"도시락","n":"도)간장불백돈까스트리플","p":5900,"w":0,"b":"8800387751944","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751944_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28113"},{"i":138,"c":"김밥","s":"겟모닝 꼬마김밥","n":"겟모닝)스팸에그반반꼬마","p":3400,"w":0,"b":"8800387751760","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751760.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28112"},{"i":139,"c":"샌드위치","s":"샌드위치","n":"샌)치킨카츠계란샌드","p":4000,"w":0,"b":"8800271906764","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906764.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28106"},{"i":140,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)레벨업햄참치김치","p":1900,"w":0,"b":"8800387751821","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751821_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28096"},{"i":141,"c":"도시락","s":"도시락","n":"도)간장불백김치제육더블","p":5500,"w":0,"b":"8800271906801","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906801.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28094"},{"i":142,"c":"김밥","s":"김밥","n":"김)레벨업햄참치김치볶음","p":3600,"w":0,"b":"8800271906726","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906726.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28093"},{"i":143,"c":"햄버거","s":"햄버거","n":"햄)불고기치즈볼버거","p":3900,"w":0,"b":"8809895791909","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791909.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28080"},{"i":144,"c":"도시락","s":"도시락","n":"도)간장불백닭강정더블","p":5500,"w":0,"b":"8809196621929","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196621929.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28071"},{"i":145,"c":"김밥","s":"김밥","n":"김)미니김밥유부초밥콤보","p":2900,"w":0,"b":"8801771305170","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305170.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28064"},{"i":146,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)참치김치햄빅더블","p":3200,"w":0,"b":"8800387751661","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751661_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28052"},{"i":147,"c":"샌드위치","s":"샌드위치","n":"샌)사사사와플크림샌드","p":4300,"w":0,"b":"8809895791947","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791947.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28046"},{"i":148,"c":"김밥","s":"김밥","n":"김)레벨업햄참치마요김밥","p":3600,"w":0,"b":"8809196621974","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196621974.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28044"},{"i":149,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)레벨업햄참치마요","p":1800,"w":0,"b":"8801771037378","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037378_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28043"},{"i":150,"c":"도시락","s":"도시락","n":"도)김치제육너비아니더블","p":5200,"w":0,"b":"8801771037279","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771037279.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28041"},{"i":151,"c":"햄버거","s":"햄버거","n":"햄)불갈비롱버거","p":3500,"w":0,"b":"8800387751616","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751616.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28038"},{"i":152,"c":"도시락","s":"도시락","n":"도)백종원치킨3배한판","p":5900,"w":0,"b":"8800387751470","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751470.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28002"},{"i":153,"c":"샌드위치","s":"샌드위치","n":"샌)딸기듬뿍크림치즈샌드","p":3000,"w":0,"b":"8801068943641","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068943641.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27995"},{"i":154,"c":"햄버거","s":"햄버거","n":"햄)트리플미트불고기버거","p":4500,"w":0,"b":"8800361441014","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441014.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27992"},{"i":155,"c":"삼각김밥","s":"삼각김밥","n":"삼)계란볶음밥불고기","p":1400,"w":0,"b":"8800271906542","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906542_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27953"},{"i":156,"c":"김밥","s":"김밥","n":"김)스팸참치마요김밥","p":3600,"w":0,"b":"8800271906498","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906498.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27920"},{"i":157,"c":"샌드위치","s":"샌드위치","n":"샌)스팸계란마요샌드","p":3200,"w":0,"b":"8800387751241","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751241.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27913"},{"i":158,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)콘참치마요빅","p":1800,"w":0,"b":"8800387751203","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751203_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27912"},{"i":159,"c":"김밥","s":"김밥","n":"김)전주비빔참치마요제주","p":3700,"w":0,"b":"8800387751180","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751180.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27911"},{"i":160,"c":"샌드위치","s":"샌드위치","n":"샌)호밀치킨햄치즈제주","p":3900,"w":0,"b":"8800387751159","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751159.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27864"},{"i":161,"c":"햄버거","s":"햄버거","n":"햄)빅콘치즈불고기버거","p":3700,"w":0,"b":"8801771305132","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771305132.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27850"},{"i":162,"c":"김밥","s":"김밥","n":"김)리챔참치마요김밥제주","p":3700,"w":0,"b":"8800387751043","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387751043.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27810"},{"i":163,"c":"샌드위치","s":"샌드위치","n":"샌)서울저당고단백치킨","p":3200,"w":0,"b":"8800387750190","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387750190.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27798"},{"i":164,"c":"도시락","s":"도시락","n":"도)쿵야반반닭강정팩","p":7500,"w":0,"b":"8809655892563","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892563.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27741"},{"i":165,"c":"삼각김밥","s":"삼각김밥","n":"삼)뉴고추장삼겹삼각","p":1400,"w":0,"b":"8800387750763","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387750763_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27737"},{"i":166,"c":"김밥","s":"겟모닝 꼬마김밥","n":"겟모닝)간장계란꼬마김밥","p":3300,"w":0,"b":"8800271906405","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906405_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27735"},{"i":167,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)쿵야김치볶음밥참치","p":1700,"w":0,"b":"8800387750404","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387750404.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27628"},{"i":168,"c":"샌드위치","s":"샌드위치","n":"샌)치킨햄치즈토마토샌드","p":3600,"w":0,"b":"8800387750046","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387750046.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27511"},{"i":169,"c":"삼각김밥","s":"삼각김밥","n":"삼)스팸마요삼각","p":1400,"w":0,"b":"8800336398732","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336398732_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27502"},{"i":170,"c":"기타 간편식","s":"핫도그","n":"핫)에그마요샐러드도그","p":3700,"w":0,"b":"8800336398893","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336398893.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27463"},{"i":171,"c":"도시락","s":"도시락","n":"도)찍먹탕수육","p":4900,"w":0,"b":"8809655892501","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892501_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27458"},{"i":172,"c":"김밥","s":"김밥","n":"김)통계란초밥김밥","p":3500,"w":0,"b":"8801771304791","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771304791.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27400"},{"i":173,"c":"도시락","s":"도시락","n":"도)소불고기비빔밥","p":5500,"w":0,"b":"8800271906146","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271906146.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27397"},{"i":174,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)전주비빔고추장빅","p":1700,"w":0,"b":"8800336398008","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336398008_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27291"},{"i":175,"c":"삼각김밥","s":"삼각김밥","n":"삼)전주비빔고추장삼각","p":1200,"w":0,"b":"8800336397827","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336397827_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27281"},{"i":176,"c":"샌드위치","s":"샌드위치","n":"샌)베이컨감자샌드","p":3000,"w":0,"b":"8801068940169","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068940169.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27229"},{"i":177,"c":"김밥","s":"김밥","n":"김)유부초밥득템9입","p":6000,"w":0,"b":"8801771036609","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771036609_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27182"},{"i":178,"c":"도시락","s":"도시락","n":"도)윙봉칠리탕수득템","p":5000,"w":0,"b":"8809655892464","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892464.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27078"},{"i":179,"c":"김밥","s":"겟모닝 꼬마김밥","n":"겟모닝)리챔참치한입꼬마","p":3300,"w":0,"b":"8800336397773","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336397773.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27075"},{"i":180,"c":"김밥","s":"김밥","n":"김)담백한줄김밥","p":3000,"w":0,"b":"8809196621325","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196621325_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27069"},{"i":181,"c":"김밥","s":"김밥","n":"김)한입쏙스팸계란김밥","p":3300,"w":0,"b":"8800336397100","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336397100.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26972"},{"i":182,"c":"햄버거","s":"햄버거","n":"햄)A1빅모짜직화버거","p":3800,"w":0,"b":"8801068940633","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068940633.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26964"},{"i":183,"c":"삼각김밥","s":"삼각김밥","n":"삼)김치제육삼각","p":1400,"w":0,"b":"8800336396776","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336396776.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26960"},{"i":184,"c":"삼각김밥","s":"삼각김밥","n":"삼)게장마요삼각","p":1500,"w":0,"b":"8800336396721","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336396721_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26842"},{"i":185,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)떡갈비전주비빔빅","p":1800,"w":0,"b":"8800336396677","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336396677_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26833"},{"i":186,"c":"김밥","s":"김밥","n":"김)치즈참치김밥","p":3600,"w":0,"b":"8801771304517","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771304517_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26759"},{"i":187,"c":"삼각김밥","s":"삼각김밥","n":"삼)떡갈비전주비빔삼각","p":1500,"w":0,"b":"8800336396332","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336396332_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26704"},{"i":188,"c":"김밥","s":"김밥","n":"김)통돈까스김밥","p":3600,"w":0,"b":"8800336396189","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336396189.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26702"},{"i":189,"c":"샌드위치","s":"샌드위치","n":"샌)호밀햄치즈샌드","p":3300,"w":0,"b":"8800336395847","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336395847_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26651"},{"i":190,"c":"김밥","s":"김밥","n":"김)소불고기마요듬뿍","p":3600,"w":0,"b":"8809196621035","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196621035.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26646"},{"i":191,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)간장우삼겹삼각","p":1900,"w":0,"b":"8800336396028","im":"img/sheet1.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336396028_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26641"},{"i":192,"c":"샌드위치","s":"샌드위치","n":"샌)계란딸기잼햄치즈반반","p":3600,"w":0,"b":"8800271905712","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271905712_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26640"},{"i":193,"c":"햄버거","s":"햄버거","n":"햄)통새우치즈버거","p":4500,"w":0,"b":"8800336395588","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336395588_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26626"},{"i":194,"c":"샌드위치","s":"샌드위치","n":"샌)계란딸기잼샌드","p":3600,"w":0,"b":"8800336395540","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336395540_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26625"},{"i":195,"c":"김밥","s":"김밥","n":"김)닭강정유부세트","p":6900,"w":0,"b":"8800336395465","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336395465.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26624"},{"i":196,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)밥도둑명란마요삼각","p":1800,"w":0,"b":"8801771036241","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771036241_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26578"},{"i":197,"c":"김밥","s":"김밥","n":"김)참치마요유부초밥","p":4200,"w":0,"b":"8800336395663","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336395663.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26576"},{"i":198,"c":"김밥","s":"김밥","n":"김)참치김밥","p":3100,"w":0,"b":"8800336395403","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336395403_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26575"},{"i":199,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)급식대가햄김치볶음","p":1700,"w":0,"b":"8800336394826","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336394826_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26569"},{"i":200,"c":"샌드위치","s":"샌드위치","n":"샌)호밀BLT샌드","p":3700,"w":0,"b":"8800271905552","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271905552_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26562"},{"i":201,"c":"김밥","s":"김밥","n":"김)밥도둑묵은지불고기","p":3500,"w":0,"b":"8800271905392","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271905392.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26561"},{"i":202,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)청양참치마요삼각","p":1800,"w":0,"b":"8800336394789","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336394789_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26526"},{"i":203,"c":"김밥","s":"김밥","n":"김)급식대가김치볶음리챔","p":3300,"w":0,"b":"8801771304371","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771304371.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26518"},{"i":204,"c":"샌드위치","s":"샌드위치","n":"샌)급식대가저당치킨샌드","p":3600,"w":0,"b":"8800271905514","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271905514_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26512"},{"i":205,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)스팸마요삼각","p":1900,"w":0,"b":"8800279675808","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800279675808_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26510"},{"i":206,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)전주비빔불고기삼각","p":1800,"w":0,"b":"8800336394314","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336394314_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26497"},{"i":207,"c":"삼각김밥","s":"삼각김밥","n":"삼)전주비빔불고기삼각","p":1400,"w":0,"b":"8800336394277","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336394277_2.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26496"},{"i":208,"c":"샌드위치","s":"샌드위치","n":"샌)이건가요샌드","p":3000,"w":0,"b":"8800271905316","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271905316_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26493"},{"i":209,"c":"김밥","s":"김밥","n":"김)밥도둑묵은지참치","p":3500,"w":0,"b":"8800271905231","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271905231.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26491"},{"i":210,"c":"샌드위치","s":"샌드위치","n":"샌)대만식연유크림샌드","p":3000,"w":0,"b":"8809895793118","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895793118.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26487"},{"i":211,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)밥도둑반숙계란장","p":1900,"w":0,"b":"8801771035961","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771035961_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26465"},{"i":212,"c":"샌드위치","s":"샌드위치","n":"샌)오리지널계란샌드","p":2800,"w":0,"b":"8800336394529","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336394529_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26440"},{"i":213,"c":"샌드위치","s":"샌드위치","n":"샌)햄치즈토마토샌드","p":4200,"w":0,"b":"8809895793149","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895793149.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26437"},{"i":214,"c":"햄버거","s":"햄버거","n":"햄)넓적다리살치킨버거","p":4300,"w":0,"b":"8809692959458","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809692959458.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26435"},{"i":215,"c":"햄버거","s":"햄버거","n":"햄)더블치즈불고기버거","p":3000,"w":0,"b":"8800336394567","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336394567_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26431"},{"i":216,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)밥도둑묵은지참치","p":1800,"w":0,"b":"8800336394239","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336394239_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26429"},{"i":217,"c":"샌드위치","s":"샌드위치","n":"샌)햄치즈샌드","p":3700,"w":0,"b":"8800271905354","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271905354_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26425"},{"i":218,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)정통돈까스삼각","p":1700,"w":0,"b":"8800336390644","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336390644_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26422"},{"i":219,"c":"김밥","s":"김밥","n":"김)스팸김치볶음김밥","p":3200,"w":0,"b":"8800271904593","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271904593.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26420"},{"i":220,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)데리야끼치킨삼각","p":1800,"w":0,"b":"8800279676904","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800279676904_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26416"},{"i":221,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)바싹제육삼각","p":1800,"w":0,"b":"8800279676348","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800279676348_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26415"},{"i":222,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)치킨마요삼각","p":1700,"w":0,"b":"8800336392051","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336392051_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26414"},{"i":223,"c":"삼각김밥","s":"삼각김밥","n":"삼)참치마요닭갈비더블","p":2300,"w":0,"b":"8801771034476","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771034476_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26413"},{"i":224,"c":"삼각김밥","s":"삼각김밥","n":"삼)참치마요삼각","p":1200,"w":0,"b":"8800279675761","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800279675761_2.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26412"},{"i":225,"c":"삼각김밥","s":"삼각김밥","n":"삼)소고기고추장삼각","p":1200,"w":0,"b":"8800336391931","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336391931_2.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26411"},{"i":226,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)참치마요삼각","p":1700,"w":0,"b":"8800279675723","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800279675723_2.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26409"},{"i":227,"c":"삼각김밥","s":"삼각김밥","n":"삼)참치김치볶음삼각","p":1300,"w":0,"b":"8809453269505","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809453269505_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26408"},{"i":228,"c":"삼각김밥","s":"삼각김밥","n":"삼)참치소고기고추장더블","p":2300,"w":0,"b":"8800271903473","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271903473_2.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26407"},{"i":229,"c":"김밥","s":"김밥","n":"김)참치김치볶음김밥","p":3300,"w":0,"b":"8800336392495","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336392495_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25848"},{"i":230,"c":"도시락","s":"도시락","n":"도)한돈불백정식","p":5500,"w":0,"b":"8800271904715","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271904715.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25833"},{"i":231,"c":"도시락","s":"도시락","n":"도)한돈제육정식","p":5500,"w":0,"b":"8809196620533","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809196620533.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25784"},{"i":232,"c":"삼각김밥","s":"삼각김밥","n":"삼)김치볶음밥참치마요","p":1400,"w":0,"b":"8800271904432","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271904432_2.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25781"},{"i":233,"c":"삼각김밥","s":"삼각김밥","n":"삼)치킨마요삼각","p":1400,"w":0,"b":"8801771035527","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771035527_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25777"},{"i":234,"c":"삼각김밥","s":"주먹밥·밥바","n":"주)뉴통리챔참치마요밥바","p":2100,"w":0,"b":"8800336392259","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336392259.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25774"},{"i":235,"c":"삼각김밥","s":"빅 삼각김밥","n":"빅삼)베이컨참치마요","p":1800,"w":0,"b":"8800336392136","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336392136_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25771"},{"i":236,"c":"삼각김밥","s":"삼각김밥","n":"삼)참치전주비빔더블","p":2200,"w":0,"b":"8800336391979","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800336391979_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25767"},{"i":237,"c":"도시락","s":"도시락","n":"도)리얼모짜치즈돈까스","p":7900,"w":0,"b":"8809655892303","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809655892303_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=25446"},{"i":238,"c":"도시락","s":"도시락","n":"도)급식대가뉴정석도시락","p":5700,"w":0,"b":"8801771034643","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771034643.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=24907"},{"i":239,"c":"도시락","s":"도시락","n":"도)백종원뉴고기3배한판","p":5500,"w":0,"b":"8800279678687","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800279678687.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=24891"},{"i":240,"c":"도시락","s":"도시락","n":"도)뉴백종원스페셜한판","p":5200,"w":0,"b":"8800279678335","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800279678335.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=24828"},{"i":241,"c":"햄버거","s":"햄버거","n":"햄)3단맥스숯불갈릭","p":3600,"w":0,"b":"8801068933697","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068933697.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=24617"},{"i":242,"c":"삼각김밥","s":"삼각김밥","n":"삼)치즈닭갈비볶음맛","p":1500,"w":0,"b":"8800271902513","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271902513_1.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=23840"},{"i":243,"c":"기타 간편식","s":"샐러드","n":"샐)블랙페퍼닭가슴살","p":4900,"w":0,"b":"8809954751011","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809954751011.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=23571"},{"i":244,"c":"샌드위치","s":"샌드위치","n":"샌)파마산치킨햄샌드","p":3000,"w":0,"b":"8801068927498","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068927498.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=21958"},{"i":245,"c":"김밥","s":"김밥","n":"김)제육김밥","p":3400,"w":0,"b":"8800271900144","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800271900144.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=21781"},{"i":246,"c":"김밥","s":"김밥","n":"김)불고기김밥","p":3400,"w":0,"b":"8801771031567","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801771031567.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=21724"},{"i":247,"c":"삼각김밥","s":"주먹밥·밥바","n":"주)주먹왕뉴참치마요","p":2200,"w":0,"b":"8809453268157","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809453268157.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=19085"},{"i":248,"c":"기타 간편식","s":"샐러드","n":"샐)뉴치킨찹찹샐러드","p":3800,"w":0,"b":"8801068916720","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068916720.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=18608"},{"i":249,"c":"기타 간편식","s":"샐러드","n":"샐)뉴에그가먼저닭샐러드","p":3800,"w":0,"b":"8801068916737","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068916737.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=18540"},{"i":250,"c":"기타 간편식","s":"샐러드","n":"샐)허니리코타치즈샐러드","p":4800,"w":0,"b":"8809148599016","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809148599016.png","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=17621"},{"i":251,"c":"기타 간편식","s":"샐러드","n":"샐)오리지널닭가슴살샐러","p":4800,"w":0,"b":"8809148599009","im":"img/sheet2.jpg","u":"https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809148599009.jpg","d":"https://cu.bgfretail.com/product/view.do?category=product&gdIdx=17620"}];
+
+  var fmt = function (n) { var t = String(Math.round(Number(n) || 0)); return t.replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  var CATS = ['전체', '도시락', '삼각김밥', '김밥', '샌드위치', '햄버거', '기타'];
+  var CAT_COLOR = { '도시락': '#7C3AED', '삼각김밥': '#0EA5E9', '김밥': '#16A34A', '샌드위치': '#D97706', '햄버거': '#DC2626', '기타 간편식': '#6B7280' };
+
+  /* 문자 주문(sms: 링크) 설정 — 수신 번호 010-5181-1152 */
+  var SMS_NUMBER = '01051811152';
+  var SMS_IS_IOS = /iPhone|iPad|iPod/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+
+  var ITEMS = DATA.map(function (d) {
+    return {
+      id: d.i, cat: d.c, subtype: d.s, name: d.n, price: d.p, isNew: d.w === 1,
+      barcode: d.b, img: d.im, url: d.u, detail: d.d || '',
+      ck: (d.c === '기타 간편식') ? '기타' : d.c
+    };
+  });
+  var ITEM_MAP = {};
+  ITEMS.forEach(function (it) { ITEM_MAP[it.id] = it; });
+
+  /* ---------- storage helpers ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- state ---------- */
+  var state = {
+    tab: ssGet('cu_tab') || '전체',
+    q: '',
+    newOnly: ssGet('cu_new') === '1',
+    sort: ssGet('cu_sort') || 'recent'
+  };
+  if (CATS.indexOf(state.tab) < 0) state.tab = '전체';
+  if (['recent', 'low', 'high'].indexOf(state.sort) < 0) state.sort = 'recent';
+
+  /* 희망일시·메모는 개인 기기 임시 입력이라 sessionStorage에만 저장 */
+  var ord = {
+    when: ssGet('cu_when') || '',
+    memo: ssGet('cu_memo') || ''
+  };
+
+  var cart = new Map();
+  ITEMS.forEach(function (it) {
+    var n = parseInt(lsGet('q:' + it.id), 10);
+    if (n > 0) cart.set(it.id, Math.min(n, 999));
+  });
+
+  /* ---------- element refs ---------- */
+  var els = {
+    tabs: document.getElementById('tabs'),
+    grid: document.getElementById('grid'),
+    empty: document.getElementById('empty'),
+    emptyMsg: document.getElementById('emptyMsg'),
+    resetFilter: document.getElementById('resetFilter'),
+    rc: document.getElementById('rc'),
+    q: document.getElementById('q'),
+    qClear: document.getElementById('qClear'),
+    btnNew: document.getElementById('btnNew'),
+    sort: document.getElementById('sort'),
+    bar: document.getElementById('bar'),
+    barCount: document.getElementById('barCount'),
+    barTotal: document.getElementById('barTotal'),
+    sheetWrap: document.getElementById('sheetWrap'),
+    scrim: document.getElementById('scrim'),
+    closeSheet: document.getElementById('closeSheet'),
+    qlist: document.getElementById('qlist'),
+    qEmpty: document.getElementById('qEmpty'),
+    sumSpecies: document.getElementById('sumSpecies'),
+    sumQty: document.getElementById('sumQty'),
+    sumTotal: document.getElementById('sumTotal'),
+    avgUnit: document.getElementById('avgUnit'),
+    quoteOut: document.getElementById('quoteOut'),
+    wantWhen: document.getElementById('wantWhen'),
+    wantNote: document.getElementById('wantNote'),
+    smsBtn: document.getElementById('smsBtn'),
+    copyBtn: document.getElementById('copyBtn'),
+    clearBtn: document.getElementById('clearBtn'),
+    copyMsg: document.getElementById('copyMsg'),
+    detWrap: document.getElementById('detWrap'),
+    detScrim: document.getElementById('detScrim'),
+    detClose: document.getElementById('detClose'),
+    detBody: document.getElementById('detBody')
+  };
+
+  /* ---------- image fallback: local thumb -> CU CDN url -> category label ---------- */
+  window.__cuImgErr = function (el) {
+    if (!el.getAttribute('data-tried')) {
+      el.setAttribute('data-tried', '1');
+      el.style.position = 'static';
+      el.style.width = '100%';
+      el.style.height = '100%';
+      el.style.transform = 'none';
+      el.style.objectFit = 'contain';
+      el.src = el.getAttribute('data-remote');
+      return;
+    }
+    el.style.display = 'none';
+    var fb = el.parentNode ? el.parentNode.querySelector('.ph-fb') : null;
+    if (fb) fb.hidden = false;
+  };
+
+  /* local thumbnails are three 12x8 sprite sheets (96 tiles each, 110px tiles) */
+  var SHEET_COLS = 12, SHEET_ROWS = 8, PER_SHEET = 96;
+  function tileImg(it, withAlt) {
+    var k = it.id % PER_SHEET;
+    var col = k % SHEET_COLS;
+    var row = Math.floor(k / SHEET_COLS);
+    var tx = (-(col * 100 / SHEET_COLS)).toFixed(4);
+    var ty = (-(row * 100 / SHEET_ROWS)).toFixed(4);
+    return '<img loading="lazy" decoding="async" src="' + esc(it.img) + '" data-remote="' + esc(it.url) + '" alt="' + (withAlt ? esc(it.name) : '') + '" style="transform:translate(' + tx + '%,' + ty + '%)" onerror="window.__cuImgErr(this)">';
+  }
+
+  /* ---------- helpers ---------- */
+  function catCount(cat) {
+    if (cat === '전체') return ITEMS.length;
+    var n = 0;
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].ck === cat) n++;
+    return n;
+  }
+
+  function getList() {
+    var q = state.q.trim().toLowerCase();
+    var list = ITEMS.filter(function (it) {
+      if (state.tab !== '전체' && it.ck !== state.tab) return false;
+      if (state.newOnly && !it.isNew) return false;
+      if (q && it.name.toLowerCase().indexOf(q) < 0 && it.barcode.indexOf(q) < 0) return false;
+      return true;
+    });
+    if (state.sort === 'low') list = list.slice().sort(function (a, b) { return a.price - b.price || a.id - b.id; });
+    else if (state.sort === 'high') list = list.slice().sort(function (a, b) { return b.price - a.price || a.id - b.id; });
+    return list;
+  }
+
+  function ctrlHTML(it, qty) {
+    if (!qty) {
+      return '<button type="button" class="addbtn" data-add="' + it.id + '" aria-label="' + esc(it.name) + ' 담기">' +
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>담기</button>';
+    }
+    return '<div class="stepper">' +
+      '<button type="button" class="sbtn minus" data-dec="' + it.id + '" aria-label="수량 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
+      '<span class="qn">' + qty + '</span>' +
+      '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="수량 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
+      '</div>';
+  }
+
+  function shortNameHTML(name) {
+    var p = name.indexOf(')');
+    if (p > 0 && p <= 4) {
+      return '<span class="pfx">' + esc(name.slice(0, p + 1)) + '</span>' + esc(name.slice(p + 1));
+    }
+    return esc(name);
+  }
+
+  function cardHTML(it) {
+    var qty = cart.get(it.id) || 0;
+    var color = CAT_COLOR[it.cat] || '#6B7280';
+    return '<article class="card" data-id="' + it.id + '">' +
+      '<div class="ph" data-open="' + it.id + '">' +
+        tileImg(it, true) +
+        '<span class="ph-fb" hidden>' + esc(it.subtype) + '</span>' +
+        (it.isNew ? '<span class="badge-new">NEW</span>' : '') +
+      '</div>' +
+      '<div class="cbody">' +
+        '<p class="catline"><i style="background:' + color + '"></i><span>' + esc(it.subtype) + '</span></p>' +
+        '<p class="name" data-open="' + it.id + '">' + shortNameHTML(it.name) + '</p>' +
+        '<p class="pricerow"><span class="price">' + fmt(it.price) + '<small>원</small></span></p>' +
+        '<div class="ctrl">' + ctrlHTML(it, qty) + '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderTabs() {
+    var html = '';
+    CATS.forEach(function (c) {
+      var on = state.tab === c;
+      html += '<button type="button" class="tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-tab="' + esc(c) + '">' +
+        esc(c) + '<span class="cnt">' + catCount(c) + '</span></button>';
+    });
+    els.tabs.innerHTML = html;
+  }
+
+  function renderGrid() {
+    var list = getList();
+    var parts = [];
+    for (var i = 0; i < list.length; i++) parts.push(cardHTML(list[i]));
+    els.grid.innerHTML = parts.join('');
+    els.rc.textContent = '상품 ' + fmt(list.length) + '개' + (state.newOnly ? ' · 신상품만' : '') + (state.q.trim() ? ' · 검색 "' + state.q.trim() + '"' : '');
+    els.empty.hidden = list.length > 0;
+    if (!list.length) {
+      els.emptyMsg.textContent = state.q.trim() ? ('"' + state.q.trim() + '" 검색 결과가 없어요') : '조건에 맞는 상품이 없어요';
+    }
+  }
+
+  function totals() {
+    var species = 0, qty = 0, total = 0;
+    cart.forEach(function (n, id) {
+      var it = ITEM_MAP[id];
+      if (!it) return;
+      species++; qty += n; total += it.price * n;
+    });
+    return { species: species, qty: qty, total: total };
+  }
+
+  function updateBar() {
+    var t = totals();
+    if (t.qty <= 0) {
+      els.bar.hidden = true;
+      document.body.classList.remove('hasbar');
+      return;
+    }
+    els.bar.hidden = false;
+    document.body.classList.add('hasbar');
+    els.barCount.textContent = '선택 ' + t.species + '종 · ' + fmt(t.qty) + '개';
+    els.barTotal.textContent = fmt(t.total) + '원';
+  }
+
+  function refreshCard(id) {
+    var card = els.grid.querySelector('.card[data-id="' + id + '"]');
+    if (!card) return;
+    var it = ITEM_MAP[id];
+    var ctrl = card.querySelector('.ctrl');
+    if (it && ctrl) ctrl.innerHTML = ctrlHTML(it, cart.get(id) || 0);
+  }
+
+  function setQty(id, n) {
+    if (!ITEM_MAP[id]) return;
+    if (n <= 0) { cart.delete(id); lsDel('q:' + id); }
+    else { n = Math.min(n, 999); cart.set(id, n); lsSet('q:' + id, String(n)); }
+    refreshCard(id);
+    updateBar();
+    if (sheetOpen) renderSheet();
+    if (detailOpen) refreshDetailCtrl();
+  }
+
+  /* ---------- quote sheet ---------- */
+  var sheetOpen = false;
+
+  function cartEntries() {
+    var arr = [];
+    cart.forEach(function (n, id) { var it = ITEM_MAP[id]; if (it) arr.push({ it: it, n: n }); });
+    return arr;
+  }
+
+  function buildSmsBody(entries, t) {
+    var lines = [];
+    lines.push('[CU 간편식 단체주문 문의]');
+    var when = String(ord.when || '').trim();
+    var memo = String(ord.memo || '').trim();
+    if (when) lines.push('희망일시: ' + when);
+    if (memo) lines.push('점포/메모: ' + memo);
+    entries.forEach(function (e) {
+      lines.push('- ' + e.it.name + ' × ' + e.n + ' = ' + fmt(e.it.price * e.n) + '원');
+    });
+    lines.push('총 ' + entries.length + '종 ' + fmt(t.qty) + '개 / 예상 합계 ' + fmt(t.total) + '원');
+    lines.push('※ 주문 가능 여부·재고 확인 후 회신 부탁드립니다.');
+    return lines.join('\n');
+  }
+
+  function smsHref(body) {
+    return 'sms:' + SMS_NUMBER + (SMS_IS_IOS ? '&' : '?') + 'body=' + encodeURIComponent(body);
+  }
+
+  function refreshQuoteOut() {
+    var entries = cartEntries();
+    var t = totals();
+    var body = entries.length ? buildSmsBody(entries, t) : '';
+    els.quoteOut.textContent = body;
+    els.smsBtn.setAttribute('href', smsHref(body));
+    els.smsBtn.classList.toggle('disabled', !entries.length);
+    els.smsBtn.setAttribute('aria-disabled', entries.length ? 'false' : 'true');
+    els.copyBtn.disabled = !entries.length;
+    els.clearBtn.disabled = !entries.length;
+  }
+
+  function renderSheet() {
+    var entries = cartEntries();
+    var t = totals();
+    els.sumSpecies.textContent = String(t.species);
+    els.sumQty.textContent = fmt(t.qty) + '개';
+    els.sumTotal.textContent = fmt(t.total) + '원';
+    els.avgUnit.textContent = t.qty > 0 ? fmt(Math.round(t.total / t.qty)) + '원' : '0원';
+    els.qEmpty.hidden = entries.length > 0;
+    if (!entries.length) {
+      els.qlist.innerHTML = '';
+      els.qlist.hidden = true;
+    } else {
+      els.qlist.hidden = false;
+      els.qlist.innerHTML = entries.map(function (e) {
+        var it = e.it;
+        return '<li class="qi">' +
+          '<span class="qthumb">' + tileImg(it, false) + '</span>' +
+          '<div class="qi-main">' +
+            '<p class="qi-name">' + esc(it.name) + '</p>' +
+            '<p class="qi-formula">' + fmt(it.price) + '원 × ' + e.n + '개 = <b>' + fmt(it.price * e.n) + '원</b></p>' +
+          '</div>' +
+          '<div class="stepper sm">' +
+            '<button type="button" class="sbtn minus" data-dec="' + it.id + '" aria-label="수량 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
+            '<span class="qn">' + e.n + '</span>' +
+            '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="수량 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+    }
+    refreshQuoteOut();
+  }
+
+  function openSheet() {
+    if (totals().qty <= 0) return;
+    renderSheet();
+    sheetOpen = true;
+    els.sheetWrap.hidden = false;
+    document.body.classList.add('noscroll');
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { els.sheetWrap.classList.add('open'); });
+    });
+  }
+
+  function closeSheet() {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    els.sheetWrap.classList.remove('open');
+    if (!detailOpen) document.body.classList.remove('noscroll');
+    window.setTimeout(function () { if (!sheetOpen) els.sheetWrap.hidden = true; }, 220);
+  }
+
+  /* ---------- product detail sheet ---------- */
+  var detailOpen = false;
+  var detailId = null;
+
+  function detailBodyHTML(it, qty) {
+    return '<div class="det-img">' +
+        tileImg(it, true) +
+        '<span class="ph-fb" hidden>' + esc(it.subtype) + '</span>' +
+      '</div>' +
+      '<div class="det-tags">' +
+        '<span class="det-badge cat">' + esc(it.cat) + '</span>' +
+        (it.isNew ? '<span class="det-badge new">NEW</span>' : '') +
+      '</div>' +
+      '<p class="det-name">' + shortNameHTML(it.name) + '</p>' +
+      '<p class="det-price">' + fmt(it.price) + '<small>원</small></p>' +
+      '<div class="det-meta">' +
+        '<div class="det-row"><span class="k">세부유형</span><span class="v">' + esc(it.subtype) + '</span></div>' +
+        '<div class="det-row"><span class="k">바코드</span><span class="v">' + esc(it.barcode) + '</span></div>' +
+      '</div>' +
+      '<div class="det-ctrl" id="detCtrl">' + ctrlHTML(it, qty) + '</div>' +
+      (it.detail ? '<a class="det-link" href="' + esc(it.detail) + '" target="_blank" rel="noopener">CU 공식 상세페이지 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>' : '');
+  }
+
+  function renderDetail(id) {
+    var it = ITEM_MAP[id];
+    if (!it) return;
+    els.detBody.innerHTML = detailBodyHTML(it, cart.get(id) || 0);
+  }
+
+  function refreshDetailCtrl() {
+    if (!detailOpen || detailId === null) return;
+    var it = ITEM_MAP[detailId];
+    if (!it) return;
+    var ctrl = document.getElementById('detCtrl');
+    if (ctrl) ctrl.innerHTML = ctrlHTML(it, cart.get(detailId) || 0);
+  }
+
+  function openDetail(id) {
+    var it = ITEM_MAP[id];
+    if (!it) return;
+    detailId = id;
+    renderDetail(id);
+    detailOpen = true;
+    refreshDetailCtrl();
+    els.detWrap.hidden = false;
+    document.body.classList.add('noscroll');
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { els.detWrap.classList.add('open'); });
+    });
+  }
+
+  function closeDetail() {
+    if (!detailOpen) return;
+    detailOpen = false;
+    detailId = null;
+    els.detWrap.classList.remove('open');
+    if (!sheetOpen) document.body.classList.remove('noscroll');
+    window.setTimeout(function () { if (!detailOpen) els.detWrap.hidden = true; }, 220);
+  }
+
+  function selectQuoteText() {
+    try {
+      var el = els.quoteOut;
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+    } catch (e) {}
+  }
+
+  function copyDone(ok) {
+    if (ok) {
+      els.copyMsg.textContent = '주문 문자 문구를 복사했어요. 카톡·문자에 붙여넣으세요.';
+      els.copyMsg.className = 'copymsg ok';
+    } else {
+      els.copyMsg.textContent = '주문 문자 문구를 선택했어요. 길게 눌러 [복사]를 눌러 주세요.';
+      els.copyMsg.className = 'copymsg warn';
+    }
+  }
+
+  function copyQuote() {
+    if (!els.quoteOut.textContent) return;
+    selectQuoteText();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    copyDone(ok);
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (ev) {
+    var target = ev.target;
+    var el = target && target.closest ? target.closest('[data-add],[data-inc],[data-dec],[data-tab],[data-open]') : null;
+    if (!el) return;
+    if (el.hasAttribute('data-add')) {
+      var id1 = parseInt(el.getAttribute('data-add'), 10);
+      setQty(id1, (cart.get(id1) || 0) + 1);
+    } else if (el.hasAttribute('data-inc')) {
+      var id2 = parseInt(el.getAttribute('data-inc'), 10);
+      setQty(id2, (cart.get(id2) || 0) + 1);
+    } else if (el.hasAttribute('data-dec')) {
+      var id3 = parseInt(el.getAttribute('data-dec'), 10);
+      setQty(id3, (cart.get(id3) || 0) - 1);
+    } else if (el.hasAttribute('data-tab')) {
+      state.tab = el.getAttribute('data-tab');
+      ssSet('cu_tab', state.tab);
+      renderTabs();
+      renderGrid();
+      window.scrollTo(0, 0);
+    } else if (el.hasAttribute('data-open')) {
+      openDetail(parseInt(el.getAttribute('data-open'), 10));
+    }
+  });
+
+  els.q.addEventListener('input', function () {
+    state.q = els.q.value;
+    els.qClear.hidden = !state.q;
+    renderGrid();
+  });
+  els.qClear.addEventListener('click', function () {
+    els.q.value = ''; state.q = ''; els.qClear.hidden = true; renderGrid(); els.q.focus();
+  });
+
+  els.btnNew.addEventListener('click', function () {
+    state.newOnly = !state.newOnly;
+    els.btnNew.classList.toggle('on', state.newOnly);
+    els.btnNew.setAttribute('aria-pressed', state.newOnly ? 'true' : 'false');
+    ssSet('cu_new', state.newOnly ? '1' : '0');
+    renderGrid();
+  });
+
+  els.sort.value = state.sort;
+  els.sort.addEventListener('change', function () {
+    state.sort = els.sort.value;
+    ssSet('cu_sort', state.sort);
+    renderGrid();
+  });
+
+  els.resetFilter.addEventListener('click', function () {
+    state.q = ''; els.q.value = ''; els.qClear.hidden = true;
+    state.newOnly = false; els.btnNew.classList.remove('on'); els.btnNew.setAttribute('aria-pressed', 'false');
+    ssSet('cu_new', '0');
+    state.tab = '전체'; ssSet('cu_tab', '전체');
+    renderTabs(); renderGrid();
+  });
+
+  els.bar.addEventListener('click', openSheet);
+  els.closeSheet.addEventListener('click', closeSheet);
+  els.scrim.addEventListener('click', closeSheet);
+  els.detClose.addEventListener('click', closeDetail);
+  els.detScrim.addEventListener('click', closeDetail);
+
+  els.wantWhen.value = ord.when;
+  els.wantNote.value = ord.memo;
+  els.wantWhen.addEventListener('input', function () {
+    ord.when = els.wantWhen.value;
+    ssSet('cu_when', ord.when);
+    refreshQuoteOut();
+  });
+  els.wantNote.addEventListener('input', function () {
+    ord.memo = els.wantNote.value;
+    ssSet('cu_memo', ord.memo);
+    refreshQuoteOut();
+  });
+
+  els.smsBtn.addEventListener('click', function (ev) {
+    if (els.smsBtn.getAttribute('aria-disabled') === 'true') {
+      if (ev && ev.preventDefault) ev.preventDefault();
+    }
+  });
+  els.copyBtn.addEventListener('click', copyQuote);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    if (detailOpen) closeDetail();
+    else if (sheetOpen) closeSheet();
+  });
+
+  var clearArm = 0;
+  els.clearBtn.addEventListener('click', function () {
+    if (totals().qty <= 0) return;
+    if (!clearArm) {
+      clearArm = 1;
+      els.clearBtn.textContent = '한 번 더 누르면 비워요';
+      window.setTimeout(function () { clearArm = 0; els.clearBtn.textContent = '담은 상품 비우기'; }, 2600);
+      return;
+    }
+    clearArm = 0;
+    els.clearBtn.textContent = '담은 상품 비우기';
+    var ids = [];
+    cart.forEach(function (n, id) { ids.push(id); });
+    ids.forEach(function (id) { lsDel('q:' + id); });
+    cart.clear();
+    renderGrid();
+    updateBar();
+    renderSheet();
+    if (detailOpen) refreshDetailCtrl();
+    els.copyMsg.textContent = '';
+    els.copyMsg.className = 'copymsg';
+  });
+
+  /* ---------- init ---------- */
+  els.btnNew.classList.toggle('on', state.newOnly);
+  els.btnNew.setAttribute('aria-pressed', state.newOnly ? 'true' : 'false');
+  els.detWrap.hidden = true;
+  renderTabs();
+  renderGrid();
+  updateBar();
+  window.requestAnimationFrame(function () {
+    var on = els.tabs.querySelector('.tab.on');
+    if (on && on.scrollIntoView) {
+      try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+    }
+  });
+})();
+</script>
+</body>
+</html>
