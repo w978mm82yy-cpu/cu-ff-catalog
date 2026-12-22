@@ -137,6 +137,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sbtn:active { transform: scale(.93); }
 .sbtn.minus { background: var(--fill); color: var(--key); box-shadow: inset 0 0 0 1.5px var(--fill-2); }
 .sbtn.plus { background: var(--key); color: var(--onkey); box-shadow: 0 2px 8px rgb(107 33 168 / .28); }
+.sbtn.plus:disabled { opacity: .35; cursor: default; box-shadow: none; }
+.sbtn.plus:disabled:active { transform: none; }
 @media (prefers-color-scheme: dark) { .sbtn.minus { color: #D9C8FB; } }
 .qn-input { flex: 1; min-width: 44px; width: 44px; height: 44px; text-align: center; font-size: 16px; font-weight: 800; color: var(--text); background: transparent; border: 0; border-radius: 10px; padding: 0; outline: none; -moz-appearance: textfield; appearance: textfield; font-family: inherit; }
 .qn-input::-webkit-outer-spin-button, .qn-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -235,6 +237,35 @@ body.hasbar .foot { padding-bottom: 104px; }
 .ordfield.req input:focus { box-shadow: inset 0 0 0 2.5px var(--key); }
 .ordhint { font-size: 11px; color: var(--quiet); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .ordfield.req > span { color: #D9C8FB; } }
+/* ---------- spoon / bag option toggles ---------- */
+.ordopts { display: flex; flex-direction: column; gap: 4px; }
+.ordopts-title { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.ordopts-title em { font-style: normal; font-weight: 500; color: var(--faint); font-size: 11.5px; }
+.ordopts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.optfield {
+  position: relative; display: flex; align-items: center; gap: 9px;
+  min-height: 52px; padding: 0 12px; border-radius: 14px; margin: 0;
+  background: var(--fill); color: var(--text); cursor: pointer;
+  font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
+  -webkit-user-select: none; user-select: none;
+  transition: transform .12s ease-out, background-color .15s, color .15s, box-shadow .15s;
+}
+.optfield:active { transform: scale(.98); }
+.optfield .optchk { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.optbox {
+  flex: none; width: 24px; height: 24px; border-radius: 8px;
+  display: grid; place-items: center; color: transparent;
+  background: var(--card); box-shadow: inset 0 0 0 2px var(--fill-2);
+  transition: background-color .15s, box-shadow .15s, color .15s;
+}
+.optbox .glyph { width: 16px; height: 16px; }
+.optfield .optchk:focus-visible + .optbox { box-shadow: 0 0 0 2px var(--key2); }
+.optfield.on { background: var(--key); color: var(--onkey); box-shadow: 0 2px 8px rgb(107 33 168 / .28); }
+.optfield.on .optbox { background: var(--onkey); box-shadow: inset 0 0 0 2px var(--onkey); color: var(--key); }
+.opttext { min-width: 0; }
+.limitnote { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--quiet); text-align: center; }
+.limitnote.hit { color: #92400E; font-weight: 800; }
+@media (prefers-color-scheme: dark) { .limitnote.hit { color: #FCD34D; } }
 .sheet-actions { display: flex; gap: 8px; margin-top: 12px; }
 .ghost { flex: none; min-height: 50px; padding: 0 14px; border: 0; border-radius: 14px; background: var(--fill); color: var(--quiet); font-size: 13px; font-weight: 700; cursor: pointer; }
 .ghost:disabled { opacity: .45; }
@@ -301,6 +332,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   <symbol id="glyph-minus" viewBox="0 0 24 24"><path d="M4 12h16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-home" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6.5 10.2V20h11v-9.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="hero">
@@ -374,6 +406,7 @@ body.hasbar .foot { padding-bottom: 104px; }
         <p>담은 상품이 없어요.<br>목록에서 <b>+ 담기</b>를 눌러 상품을 담아 주세요.</p>
         <button type="button" id="qEmptyClose">견적서 닫고 상품 더 담기</button>
       </div>
+      <p class="limitnote" id="sheetLimit">1상품당 최대 99개까지 담을 수 있어요</p>
 
       <div class="sum">
         <div class="sum-row"><span>담은 상품</span><span><b id="sumSpecies">0</b>종 · <b id="sumQty">0개</b></span></div>
@@ -393,6 +426,21 @@ body.hasbar .foot { padding-bottom: 104px; }
           <input id="wantPlace" type="text" autocomplete="off" enterkeyhint="done" placeholder="예: 창원시 ○○동 ○○빌딩 3층 로비" aria-required="true">
           <small class="ordhint">주소·건물명·층수까지 적어 주세요</small>
         </label>
+        <div class="ordopts">
+          <span class="ordopts-title">수저·봉투 <em>(필요한 것만 체크)</em></span>
+          <div class="ordopts-row" role="group" aria-label="수저·봉투 필요 여부">
+            <label class="optfield" id="optSpoonField" for="optSpoon">
+              <input type="checkbox" id="optSpoon" class="optchk" autocomplete="off">
+              <span class="optbox" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="opttext">수저 필요</span>
+            </label>
+            <label class="optfield" id="optBagField" for="optBag">
+              <input type="checkbox" id="optBag" class="optchk" autocomplete="off">
+              <span class="optbox" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="opttext">봉투 필요</span>
+            </label>
+          </div>
+        </div>
         <label class="ordfield" for="wantNote">
           <span>요청사항 <em>(선택)</em></span>
           <input id="wantNote" type="text" autocomplete="off" enterkeyhint="done" placeholder="예: 수저·봉투 요청, 도착 전 연락 등">
@@ -457,6 +505,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   var SMS_NUMBER = '01051811152';
   var SMS_IS_IOS = /iPhone|iPad|iPod/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   var MIN_ORDER_AMOUNT = 30000;
+  var MAX_ITEM_QTY = 99;
 
   var ITEMS = DATA.map(function (d) {
     return {
@@ -485,17 +534,19 @@ body.hasbar .foot { padding-bottom: 104px; }
   if (CATS.indexOf(state.tab) < 0) state.tab = '전체';
   if (['recent', 'low', 'high'].indexOf(state.sort) < 0) state.sort = 'recent';
 
-  /* 희망일시·배달 위치·요청사항은 개인 기기 임시 입력이라 sessionStorage에만 저장 */
+  /* 희망일시·배달 위치·요청사항·수저/봉투 옵션은 개인 기기 임시 입력이라 sessionStorage에만 저장 */
   var ord = {
     when: ssGet('cu_when') || '',
     place: ssGet('cu_place') || '',
-    memo: ssGet('cu_memo') || ''
+    memo: ssGet('cu_memo') || '',
+    spoon: ssGet('cu_spoon') === '1',
+    bag: ssGet('cu_bag') === '1'
   };
 
   var cart = new Map();
   ITEMS.forEach(function (it) {
     var n = parseInt(lsGet('q:' + it.id), 10);
-    if (n > 0) cart.set(it.id, Math.min(n, 999));
+    if (n > 0) cart.set(it.id, Math.min(n, MAX_ITEM_QTY));
   });
 
   /* ---------- element refs ---------- */
@@ -532,6 +583,10 @@ body.hasbar .foot { padding-bottom: 104px; }
     wantWhen: document.getElementById('wantWhen'),
     wantPlace: document.getElementById('wantPlace'),
     wantNote: document.getElementById('wantNote'),
+    optSpoon: document.getElementById('optSpoon'),
+    optBag: document.getElementById('optBag'),
+    optSpoonField: document.getElementById('optSpoonField'),
+    optBagField: document.getElementById('optBagField'),
     smsBtn: document.getElementById('smsBtn'),
     smsBtnMain: document.getElementById('smsBtnMain'),
     copyBtn: document.getElementById('copyBtn'),
@@ -613,7 +668,12 @@ body.hasbar .foot { padding-bottom: 104px; }
   }
 
   function qtyInputHTML(it, qty) {
-    return '<input class="qn-input" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="999" step="1" value="' + qty + '" data-qty="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 직접 입력">';
+    /* max 속성은 MAX_ITEM_QTY(99)와 같은 값 — 정적 HTML 검사도 쉽게 리터럴로 둔다 */
+    return '<input class="qn-input" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="99" step="1" value="' + qty + '" data-qty="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 직접 입력">';
+  }
+
+  function plusDisabledAttr(qty) {
+    return qty >= MAX_ITEM_QTY ? ' disabled aria-disabled="true"' : '';
   }
 
   function ctrlHTML(it, qty) {
@@ -624,7 +684,7 @@ body.hasbar .foot { padding-bottom: 104px; }
     return '<div class="stepper">' +
       '<button type="button" class="sbtn minus" data-dec="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
       qtyInputHTML(it, qty) +
-      '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
+      '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 늘리기"' + plusDisabledAttr(qty) + '><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
       '</div>';
   }
 
@@ -727,20 +787,20 @@ body.hasbar .foot { padding-bottom: 104px; }
   function commitQty(id, n) {
     if (!ITEM_MAP[id]) return 0;
     if (!(n > 0)) { cart.delete(id); lsDel('q:' + id); return 0; }
-    n = Math.min(999, Math.max(1, Math.floor(n)));
+    n = Math.min(MAX_ITEM_QTY, Math.max(1, Math.floor(n)));
     cart.set(id, n);
     lsSet('q:' + id, String(n));
     return n;
   }
 
-  /* 숫자 입력칸 보정: 빈 값·NaN·음수 → 0, 999 초과 → 999 */
+  /* 숫자 입력칸 보정: 빈 값·NaN·음수 → 0, 99 초과 → 99 */
   function normalizeQtyRaw(raw) {
     var v = String(raw == null ? '' : raw).trim();
     if (!v) return 0;
     var n = Number(v);
     if (!isFinite(n) || isNaN(n) || n < 0) return 0;
     n = Math.floor(n);
-    if (n > 999) n = 999;
+    if (n > MAX_ITEM_QTY) n = MAX_ITEM_QTY;
     return n;
   }
 
@@ -776,6 +836,11 @@ body.hasbar .foot { padding-bottom: 104px; }
       if (row) {
         var f = row.querySelector('.qi-formula');
         if (f) f.innerHTML = fmt(it.price) + '원 × ' + q + '개 = <b>' + fmt(it.price * q) + '원</b>';
+        var pb = row.querySelector ? row.querySelector('.sbtn.plus') : null;
+        if (pb) {
+          if (q >= MAX_ITEM_QTY) { pb.setAttribute('disabled', ''); pb.setAttribute('aria-disabled', 'true'); }
+          else { pb.removeAttribute('disabled'); pb.setAttribute('aria-disabled', 'false'); }
+        }
       }
     }
     refreshQuoteOut();
@@ -798,6 +863,7 @@ body.hasbar .foot { padding-bottom: 104px; }
     var memo = String(ord.memo || '').trim();
     if (when) lines.push('희망일시: ' + when);
     lines.push('받을 위치: ' + (place || '(미입력)'));
+    lines.push('수저: ' + (ord.spoon ? '필요' : '불필요') + ' · 봉투: ' + (ord.bag ? '필요' : '불필요'));
     if (memo) lines.push('요청사항: ' + memo);
     entries.forEach(function (e) {
       lines.push('- ' + e.it.name + ' × ' + e.n + ' = ' + fmt(e.it.price * e.n) + '원');
@@ -862,7 +928,7 @@ body.hasbar .foot { padding-bottom: 104px; }
           '<div class="stepper sm">' +
             '<button type="button" class="sbtn minus" data-dec="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
             qtyInputHTML(it, e.n) +
-            '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
+            '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 늘리기"' + plusDisabledAttr(e.n) + '><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
           '</div>' +
         '</li>';
       }).join('');
@@ -929,6 +995,7 @@ body.hasbar .foot { padding-bottom: 104px; }
         '<div class="det-row"><span class="k">바코드</span><span class="v">' + esc(it.barcode) + '</span></div>' +
       '</div>' +
       '<div class="det-ctrl" id="detCtrl">' + ctrlHTML(it, qty) + '</div>' +
+      '<p class="limitnote" id="detLimit">1상품당 최대 99개까지 담을 수 있어요</p>' +
       status + quoteBtn +
       (it.detail ? '<a class="det-link" href="' + esc(it.detail) + '" target="_blank" rel="noopener">CU 공식 상세페이지 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>' : '');
   }
@@ -947,6 +1014,11 @@ body.hasbar .foot { padding-bottom: 104px; }
     var ctrl = document.getElementById('detCtrl');
     var inDet = skipEl && ctrl && ctrl.contains ? ctrl.contains(skipEl) : false;
     if (ctrl && !inDet) ctrl.innerHTML = ctrlHTML(it, q);
+    var lim = document.getElementById('detLimit');
+    if (lim) {
+      if (q >= MAX_ITEM_QTY) { lim.classList.add('hit'); lim.textContent = '1상품당 최대 99개 · 최대 수량에 도달했어요'; }
+      else { lim.classList.remove('hit'); lim.textContent = '1상품당 최대 99개까지 담을 수 있어요'; }
+    }
     var st = document.getElementById('detStatus');
     if (st) {
       if (q > 0) { st.hidden = false; st.textContent = '장바구니에 담겼습니다 (' + fmt(q) + '개)'; }
@@ -1054,6 +1126,7 @@ body.hasbar .foot { padding-bottom: 104px; }
       var id1 = parseInt(el.getAttribute('data-add'), 10);
       setQty(id1, (cart.get(id1) || 0) + 1);
     } else if (el.hasAttribute('data-inc')) {
+      if (el.hasAttribute('disabled')) return;
       var id2 = parseInt(el.getAttribute('data-inc'), 10);
       setQty(id2, (cart.get(id2) || 0) + 1);
     } else if (el.hasAttribute('data-dec')) {
@@ -1133,6 +1206,27 @@ body.hasbar .foot { padding-bottom: 104px; }
     ssSet('cu_memo', ord.memo);
     refreshQuoteOut();
   });
+
+  /* 수저·봉투 필요 체크박스: sessionStorage 저장 + 문자 문구 즉시 갱신 */
+  function applyOptInputs() {
+    els.optSpoon.checked = !!ord.spoon;
+    els.optBag.checked = !!ord.bag;
+    if (els.optSpoonField && els.optSpoonField.classList) els.optSpoonField.classList.toggle('on', !!ord.spoon);
+    if (els.optBagField && els.optBagField.classList) els.optBagField.classList.toggle('on', !!ord.bag);
+  }
+  els.optSpoon.addEventListener('change', function () {
+    ord.spoon = !!els.optSpoon.checked;
+    ssSet('cu_spoon', ord.spoon ? '1' : '0');
+    applyOptInputs();
+    refreshQuoteOut();
+  });
+  els.optBag.addEventListener('change', function () {
+    ord.bag = !!els.optBag.checked;
+    ssSet('cu_bag', ord.bag ? '1' : '0');
+    applyOptInputs();
+    refreshQuoteOut();
+  });
+  applyOptInputs();
 
   els.smsBtn.addEventListener('click', function (ev) {
     if (els.smsBtn.getAttribute('aria-disabled') === 'true') {
