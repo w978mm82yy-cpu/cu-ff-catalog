@@ -843,6 +843,18 @@ body.hasbar .foot { padding-bottom: 104px; }
     else { btn.removeAttribute('disabled'); btn.setAttribute('aria-disabled', 'false'); }
   }
 
+  /* 포커스를 지키느라 ctrl을 다시 그리지 않을 때도 카드의 대량 할인 안내 한 줄은 즉시 갱신 */
+  function updateBulkLine(ctrl, it, qty) {
+    if (!ctrl || !ctrl.querySelector) return;
+    var el = ctrl.querySelector('.bulkline');
+    if (!el) return;
+    var b = bulkInfo(it.price, qty);
+    if (!b) { el.hidden = true; return; }
+    el.hidden = false;
+    if (el.classList) el.classList.toggle('on', !!b.on);
+    el.textContent = b.text;
+  }
+
   function ctrlHTML(it, qty, noBulk) {
     var bulk = noBulk ? null : bulkInfo(it.price, qty);
     var bulkHTML = bulk ? '<p class="bulkline' + (bulk.on ? ' on' : '') + '">' + esc(bulk.text) + '</p>' : '';
@@ -1212,7 +1224,7 @@ body.hasbar .foot { padding-bottom: 104px; }
       var ctrl = card.querySelector('.ctrl');
       var inCard = sourceEl && ctrl && ctrl.contains ? ctrl.contains(sourceEl) : false;
       if (ctrl && !inCard) ctrl.innerHTML = ctrlHTML(ITEM_MAP[id], q);
-      else if (ctrl && ctrl.querySelector) setPlusDisabled(ctrl.querySelector('.sbtn.plus'), q);
+      else if (ctrl && ctrl.querySelector) { setPlusDisabled(ctrl.querySelector('.sbtn.plus'), q); updateBulkLine(ctrl, ITEM_MAP[id], q); }
     }
     updateBar();
     if (sheetOpen) {
