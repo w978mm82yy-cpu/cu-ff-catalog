@@ -138,7 +138,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sbtn.minus { background: var(--fill); color: var(--key); box-shadow: inset 0 0 0 1.5px var(--fill-2); }
 .sbtn.plus { background: var(--key); color: var(--onkey); box-shadow: 0 2px 8px rgb(107 33 168 / .28); }
 @media (prefers-color-scheme: dark) { .sbtn.minus { color: #D9C8FB; } }
-.qn { flex: 1; min-width: 0; text-align: center; font-size: 16px; font-weight: 800; }
+.qn-input { flex: 1; min-width: 44px; width: 44px; height: 44px; text-align: center; font-size: 16px; font-weight: 800; color: var(--text); background: transparent; border: 0; border-radius: 10px; padding: 0; outline: none; -moz-appearance: textfield; appearance: textfield; font-family: inherit; }
+.qn-input::-webkit-outer-spin-button, .qn-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qn-input:focus { box-shadow: inset 0 0 0 2px var(--key2); background: var(--card); }
 
 /* ---------- empty & footer ---------- */
 .empty { margin: 20px 14px; padding: 28px 16px; text-align: center; background: var(--card); border-radius: var(--r-card); color: var(--quiet); font-size: 13.5px; }
@@ -199,7 +201,7 @@ body.hasbar .foot { padding-bottom: 104px; }
 .stepper.sm .sbtn { width: 44px; height: 44px; min-width: 44px; border-radius: 12px; }
 .stepper.sm .sbtn .glyph { width: 20px; height: 20px; }
 .stepper.sm .sbtn.minus { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--fill-2); }
-.stepper.sm .qn { flex: none; min-width: 24px; font-size: 15px; }
+.stepper.sm .qn-input { flex: none; width: 44px; min-width: 44px; height: 44px; font-size: 16px; }
 .qempty { margin: 8px 0; padding: 22px 12px; text-align: center; background: var(--fill); border-radius: 14px; color: var(--quiet); font-size: 13px; font-weight: 600; }
 .qempty p { margin: 0 0 12px; }
 .qempty button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--key); color: var(--onkey); font-size: 13.5px; font-weight: 800; cursor: pointer; }
@@ -277,7 +279,7 @@ body.hasbar .foot { padding-bottom: 104px; }
 .det-ctrl .addbtn { min-height: 52px; font-size: 15px; }
 .det-ctrl .sbtn { width: 52px; height: 52px; border-radius: 14px; }
 .det-ctrl .sbtn .glyph { width: 24px; height: 24px; }
-.det-ctrl .qn { font-size: 18px; }
+.det-ctrl .qn-input { height: 52px; font-size: 18px; }
 .det-status { margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; background: var(--lime-soft); color: var(--lime-ink); font-size: 13px; font-weight: 800; text-align: center; }
 @media (prefers-color-scheme: dark) { .det-status { color: #D9F99D; } }
 .det-quote { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin: 0 0 10px; border: 0; border-radius: 14px; background: var(--key); color: var(--onkey); font-size: 15px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out; }
@@ -610,6 +612,10 @@ body.hasbar .foot { padding-bottom: 104px; }
     return list;
   }
 
+  function qtyInputHTML(it, qty) {
+    return '<input class="qn-input" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="999" step="1" value="' + qty + '" data-qty="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 직접 입력">';
+  }
+
   function ctrlHTML(it, qty) {
     if (!qty) {
       return '<button type="button" class="addbtn" data-add="' + it.id + '" aria-label="' + esc(it.name) + ' 담기">' +
@@ -617,7 +623,7 @@ body.hasbar .foot { padding-bottom: 104px; }
     }
     return '<div class="stepper">' +
       '<button type="button" class="sbtn minus" data-dec="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
-      '<span class="qn">' + qty + '</span>' +
+      qtyInputHTML(it, qty) +
       '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
       '</div>';
   }
@@ -711,12 +717,68 @@ body.hasbar .foot { padding-bottom: 104px; }
 
   function setQty(id, n) {
     if (!ITEM_MAP[id]) return;
-    if (n <= 0) { cart.delete(id); lsDel('q:' + id); }
-    else { n = Math.min(n, 999); cart.set(id, n); lsSet('q:' + id, String(n)); }
+    commitQty(id, n);
     refreshCard(id);
     updateBar();
     if (sheetOpen) renderSheet();
     if (detailOpen) refreshDetailCtrl();
+  }
+
+  function commitQty(id, n) {
+    if (!ITEM_MAP[id]) return 0;
+    if (!(n > 0)) { cart.delete(id); lsDel('q:' + id); return 0; }
+    n = Math.min(999, Math.max(1, Math.floor(n)));
+    cart.set(id, n);
+    lsSet('q:' + id, String(n));
+    return n;
+  }
+
+  /* 숫자 입력칸 보정: 빈 값·NaN·음수 → 0, 999 초과 → 999 */
+  function normalizeQtyRaw(raw) {
+    var v = String(raw == null ? '' : raw).trim();
+    if (!v) return 0;
+    var n = Number(v);
+    if (!isFinite(n) || isNaN(n) || n < 0) return 0;
+    n = Math.floor(n);
+    if (n > 999) n = 999;
+    return n;
+  }
+
+  /* 숫자를 직접 입력하는 중에는 포커스가 있는 입력칸을 다시 그리지 않고 나머지 화면만 실시간 동기화 */
+  function applyQtyInput(id, n, sourceEl) {
+    if (!ITEM_MAP[id]) return;
+    commitQty(id, n);
+    var q = cart.get(id) || 0;
+    var card = els.grid.querySelector('.card[data-id="' + id + '"]');
+    if (card) {
+      var ctrl = card.querySelector('.ctrl');
+      var inCard = sourceEl && ctrl && ctrl.contains ? ctrl.contains(sourceEl) : false;
+      if (ctrl && !inCard) ctrl.innerHTML = ctrlHTML(ITEM_MAP[id], q);
+    }
+    updateBar();
+    if (sheetOpen) {
+      var inSheet = sourceEl && els.qlist && els.qlist.contains ? els.qlist.contains(sourceEl) : false;
+      if (inSheet) updateSheetLive(id, q);
+      else renderSheet();
+    }
+    if (detailOpen) refreshDetailCtrl(sourceEl);
+  }
+
+  function updateSheetLive(id, q) {
+    var t = totals();
+    els.sumSpecies.textContent = String(t.species);
+    els.sumQty.textContent = fmt(t.qty) + '개';
+    els.sumTotal.textContent = fmt(t.total) + '원';
+    els.avgUnit.textContent = t.qty > 0 ? fmt(Math.round(t.total / t.qty)) + '원' : '0원';
+    var it = ITEM_MAP[id];
+    if (it && q > 0 && els.qlist && els.qlist.querySelector) {
+      var row = els.qlist.querySelector('.qi[data-qi="' + id + '"]');
+      if (row) {
+        var f = row.querySelector('.qi-formula');
+        if (f) f.innerHTML = fmt(it.price) + '원 × ' + q + '개 = <b>' + fmt(it.price * q) + '원</b>';
+      }
+    }
+    refreshQuoteOut();
   }
 
   /* ---------- quote sheet ---------- */
@@ -791,7 +853,7 @@ body.hasbar .foot { padding-bottom: 104px; }
       els.qlist.hidden = false;
       els.qlist.innerHTML = entries.map(function (e) {
         var it = e.it;
-        return '<li class="qi">' +
+        return '<li class="qi" data-qi="' + it.id + '">' +
           '<span class="qthumb">' + tileImg(it, false) + '</span>' +
           '<div class="qi-main">' +
             '<p class="qi-name">' + esc(it.name) + '</p>' +
@@ -799,7 +861,7 @@ body.hasbar .foot { padding-bottom: 104px; }
           '</div>' +
           '<div class="stepper sm">' +
             '<button type="button" class="sbtn minus" data-dec="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
-            '<span class="qn">' + e.n + '</span>' +
+            qtyInputHTML(it, e.n) +
             '<button type="button" class="sbtn plus" data-inc="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
           '</div>' +
         '</li>';
@@ -877,13 +939,14 @@ body.hasbar .foot { padding-bottom: 104px; }
     els.detBody.innerHTML = detailBodyHTML(it, cart.get(id) || 0);
   }
 
-  function refreshDetailCtrl() {
+  function refreshDetailCtrl(skipEl) {
     if (!detailOpen || detailId === null) return;
     var it = ITEM_MAP[detailId];
     if (!it) return;
     var q = cart.get(detailId) || 0;
     var ctrl = document.getElementById('detCtrl');
-    if (ctrl) ctrl.innerHTML = ctrlHTML(it, q);
+    var inDet = skipEl && ctrl && ctrl.contains ? ctrl.contains(skipEl) : false;
+    if (ctrl && !inDet) ctrl.innerHTML = ctrlHTML(it, q);
     var st = document.getElementById('detStatus');
     if (st) {
       if (q > 0) { st.hidden = false; st.textContent = '장바구니에 담겼습니다 (' + fmt(q) + '개)'; }
@@ -954,8 +1017,37 @@ body.hasbar .foot { padding-bottom: 104px; }
   }
 
   /* ---------- events ---------- */
+  /* 수량 input을 탭할 때 카드의 '상세 열기' 클릭 처리가 끼어들지 않도록 캡처 단계에서 전파를 멈춘다 */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t && t.classList && t.classList.contains('qn-input')) {
+      if (ev.stopPropagation) ev.stopPropagation();
+    }
+  }, true);
+
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t || !t.classList || !t.classList.contains('qn-input')) return;
+    var id = parseInt(t.getAttribute('data-qty'), 10);
+    if (!ITEM_MAP[id]) return;
+    var raw = String(t.value == null ? '' : t.value).trim();
+    if (raw === '') return; /* 입력 중 빈 칸은 change/blur에서 0으로 정리 */
+    applyQtyInput(id, normalizeQtyRaw(raw), t);
+  });
+
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.classList || !t.classList.contains('qn-input')) return;
+    var id = parseInt(t.getAttribute('data-qty'), 10);
+    if (!ITEM_MAP[id]) return;
+    var n = normalizeQtyRaw(t.value);
+    t.value = String(n);
+    applyQtyInput(id, n, null);
+  });
+
   document.addEventListener('click', function (ev) {
     var target = ev.target;
+    if (target && target.classList && target.classList.contains('qn-input')) return;
     var el = target && target.closest ? target.closest('[data-add],[data-inc],[data-dec],[data-tab],[data-open],[data-detquote]') : null;
     if (!el) return;
     if (el.hasAttribute('data-add')) {
