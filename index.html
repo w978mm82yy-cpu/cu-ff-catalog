@@ -61,6 +61,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-desc { margin: 0; font-size: 13px; color: rgb(255 255 255 / .9); }
 .hero-desc strong { color: #D9F99D; font-weight: 800; }
 .hero-src { margin: 7px 0 0; font-size: 11.5px; color: rgb(255 255 255 / .74); line-height: 1.45; }
+.hero-min { display: inline-flex; align-items: center; margin: 10px 0 0; padding: 6px 13px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
 
 /* ---------- sticky category tabs ---------- */
 .tabbar { position: sticky; top: 0; z-index: 30; background: var(--ground); padding: 8px 0 6px; }
@@ -160,6 +161,8 @@ body.hasbar .foot { padding-bottom: 104px; }
 .bar:active { transform: scale(.985); }
 .bar-info { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
 .bar-count { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.bar-min { font-size: 11.5px; font-weight: 800; color: #92400E; }
+@media (prefers-color-scheme: dark) { .bar-min { color: #FCD34D; } }
 .bar-total { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
 .bar-go { flex: none; display: inline-flex; align-items: center; gap: 2px; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--key); color: var(--onkey); font-size: 15px; font-weight: 800; }
 
@@ -206,6 +209,13 @@ body.hasbar .foot { padding-bottom: 104px; }
 .sum-grand { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 700; }
 .sum-grand strong { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--key); }
 @media (prefers-color-scheme: dark) { .sum-grand strong { color: #D9C8FB; } }
+.minbox { margin-top: 10px; border: 1.5px solid transparent; border-radius: 14px; padding: 11px 13px; font-size: 13.5px; font-weight: 800; line-height: 1.35; text-align: center; }
+.minbox.warn { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+.minbox.ok { background: var(--lime-soft); border-color: var(--lime); color: var(--lime-ink); }
+@media (prefers-color-scheme: dark) {
+  .minbox.warn { background: #452A0B; border-color: #F59E0B; color: #FDE68A; }
+  .minbox.ok { background: var(--lime-soft); border-color: var(--lime); color: #D9F99D; }
+}
 .quote-label { margin: 14px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
 .ql-hint { font-weight: 500; color: var(--faint); font-size: 11.5px; }
 .quote-out { display: block; width: 100%; min-height: 96px; margin: 0; border: 0; border-radius: 14px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12.5px; line-height: 1.55; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: break-word; -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
@@ -217,6 +227,12 @@ body.hasbar .foot { padding-bottom: 104px; }
 .ordfield input { width: 100%; min-height: 46px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 15px; padding: 0 12px; outline: none; }
 .ordfield input::placeholder { color: var(--faint); }
 .ordfield input:focus { box-shadow: inset 0 0 0 2px var(--key2); }
+.ordfield > span em.reqtag { display: inline-block; margin-left: 3px; padding: 1px 7px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
+.ordfield.req > span { color: var(--key); font-weight: 800; }
+.ordfield.req input { background: var(--card); box-shadow: inset 0 0 0 2px var(--key2); }
+.ordfield.req input:focus { box-shadow: inset 0 0 0 2.5px var(--key); }
+.ordhint { font-size: 11px; color: var(--quiet); font-weight: 600; }
+@media (prefers-color-scheme: dark) { .ordfield.req > span { color: #D9C8FB; } }
 .sheet-actions { display: flex; gap: 8px; margin-top: 12px; }
 .ghost { flex: none; min-height: 50px; padding: 0 14px; border: 0; border-radius: 14px; background: var(--fill); color: var(--quiet); font-size: 13px; font-weight: 700; cursor: pointer; }
 .ghost:disabled { opacity: .45; }
@@ -286,7 +302,8 @@ body.hasbar .foot { padding-bottom: 104px; }
   </div>
   <h1>간편식 단체주문 카탈로그</h1>
   <p class="hero-desc">사진으로 고르고 수량만 담으면 <strong>30초 견적서</strong> 완성</p>
-  <p class="hero-src">CU 공식 홈페이지(간편식사) 252개 상품 기준 · 실제 점포 재고/발주 가능 여부는 주문 전 확인</p>
+  <p class="hero-min">최소 주문수량 10개부터 · 직접 전달</p>
+  <p class="hero-src">CU 공식 홈페이지(간편식사) 252개 상품 기준 · 실제 매장 재고/발주 가능 여부는 주문 전 확인</p>
 </header>
 
 <nav class="tabbar" aria-label="카테고리">
@@ -323,12 +340,13 @@ body.hasbar .foot { padding-bottom: 104px; }
 
 <footer class="foot">
   <p><b>출처</b> CU 공식 홈페이지 cu.bgfretail.com · 간편식사 252개(도시락·삼각김밥·김밥·샌드위치·햄버거 227개 + 기타 간편식 25개)</p>
-  <p>2026-12-22 기준 판매가 · 실제 점포 재고/발주 가능 여부는 주문 전 확인하세요.</p>
+  <p>2026-12-22 기준 판매가 · 실제 매장 재고/발주 가능 여부는 주문 전 확인하세요.</p>
 </footer>
 
 <button type="button" id="bar" class="bar" hidden aria-label="선택 상품 견적서 열기">
   <span class="bar-info">
     <span class="bar-count" id="barCount">선택 0종 · 0개</span>
+    <span class="bar-min" id="barMin" hidden></span>
     <span class="bar-total" id="barTotal">0원</span>
   </span>
   <span class="bar-go">견적서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
@@ -342,7 +360,7 @@ body.hasbar .foot { padding-bottom: 104px; }
       <button type="button" id="closeSheet" class="iconbtn" aria-label="견적서 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </header>
     <div class="sheet-body">
-      <p class="sheet-sub">2026-12-22 CU 공식 홈페이지 판매가 기준 · 실제 점포 재고/발주 가능 여부는 주문 전 확인</p>
+      <p class="sheet-sub">2026-12-22 CU 공식 홈페이지 판매가 기준 · 실제 매장 재고/발주 가능 여부는 주문 전 확인</p>
       <ul class="qlist" id="qlist"></ul>
       <div class="qempty" id="qEmpty" hidden>
         <p>담은 상품이 없어요.<br>목록에서 <b>+ 담기</b>를 눌러 상품을 담아 주세요.</p>
@@ -355,14 +373,21 @@ body.hasbar .foot { padding-bottom: 104px; }
         <div class="sum-grand"><span>총 예상 금액</span><strong id="sumTotal">0원</strong></div>
       </div>
 
+      <div class="minbox warn" id="minBox" role="status" aria-live="polite"><span id="minBoxText">최소 주문수량 10개입니다 · 10개 더 담아주세요</span></div>
+
       <div class="ordinfo">
         <label class="ordfield" for="wantWhen">
           <span>희망 수령일·시간 <em>(선택 입력)</em></span>
           <input id="wantWhen" type="text" autocomplete="off" enterkeyhint="done" placeholder="예) 12/26 오전 9시">
         </label>
+        <label class="ordfield req" for="wantPlace">
+          <span>배달 받을 위치 <em class="reqtag">필수</em></span>
+          <input id="wantPlace" type="text" autocomplete="off" enterkeyhint="done" placeholder="예: 창원시 ○○동 ○○빌딩 3층 로비" aria-required="true">
+          <small class="ordhint">주소·건물명·층수까지 적어 주세요</small>
+        </label>
         <label class="ordfield" for="wantNote">
-          <span>수령 점포 / 요청사항 <em>(선택 입력)</em></span>
-          <input id="wantNote" type="text" autocomplete="off" enterkeyhint="done" placeholder="예) 창원OO점 픽업, 봉투 요청">
+          <span>요청사항 <em>(선택)</em></span>
+          <input id="wantNote" type="text" autocomplete="off" enterkeyhint="done" placeholder="예: 수저·봉투 요청, 도착 전 연락 등">
         </label>
       </div>
 
@@ -375,12 +400,12 @@ body.hasbar .foot { padding-bottom: 104px; }
       </div>
       <p class="copymsg" id="copyMsg" role="status"></p>
 
-      <a id="smsBtn" class="smscta disabled" href="sms:01051811152" aria-disabled="true">
-        <span class="smscta-main">주문 문자로 보내기</span>
+      <a id="smsBtn" class="smscta disabled" href="sms:01051811152" aria-disabled="true" disabled>
+        <span class="smscta-main" id="smsBtnMain">최소 10개부터 주문 가능</span>
         <span class="smscta-sub">010-5181-1152 · 주문 문의 문자 앱 열기</span>
       </a>
       <p class="smsnote">위 버튼을 누르면 문자 앱이 열리며, [보내기]를 눌러야 주문 문의가 전달됩니다.</p>
-      <p class="note">※ 이 견적은 CU 공식 홈페이지 판매가 기준의 예상 금액입니다. 실제 점포 재고·발주 가능 여부와 최종 금액은 매장에 확인해 주세요.</p>
+      <p class="note">※ 이 견적은 CU 공식 홈페이지 판매가 기준의 예상 금액입니다. 실제 매장 재고·발주 가능 여부와 최종 금액은 매장에 확인해 주세요.</p>
     </div>
     <footer class="sheet-foot" id="sheetFoot">
       <button type="button" id="homeBtn" class="homebtn" aria-label="견적서를 닫고 초기화면으로 이동"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg>초기화면으로</button>
@@ -420,6 +445,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   /* 문자 주문(sms: 링크) 설정 — 수신 번호 010-5181-1152 */
   var SMS_NUMBER = '01051811152';
   var SMS_IS_IOS = /iPhone|iPad|iPod/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+  var MIN_ORDER_QTY = 10;
 
   var ITEMS = DATA.map(function (d) {
     return {
@@ -448,9 +474,10 @@ body.hasbar .foot { padding-bottom: 104px; }
   if (CATS.indexOf(state.tab) < 0) state.tab = '전체';
   if (['recent', 'low', 'high'].indexOf(state.sort) < 0) state.sort = 'recent';
 
-  /* 희망일시·메모는 개인 기기 임시 입력이라 sessionStorage에만 저장 */
+  /* 희망일시·배달 위치·요청사항은 개인 기기 임시 입력이라 sessionStorage에만 저장 */
   var ord = {
     when: ssGet('cu_when') || '',
+    place: ssGet('cu_place') || '',
     memo: ssGet('cu_memo') || ''
   };
 
@@ -474,6 +501,7 @@ body.hasbar .foot { padding-bottom: 104px; }
     sort: document.getElementById('sort'),
     bar: document.getElementById('bar'),
     barCount: document.getElementById('barCount'),
+    barMin: document.getElementById('barMin'),
     barTotal: document.getElementById('barTotal'),
     sheetWrap: document.getElementById('sheetWrap'),
     scrim: document.getElementById('scrim'),
@@ -487,10 +515,14 @@ body.hasbar .foot { padding-bottom: 104px; }
     sumQty: document.getElementById('sumQty'),
     sumTotal: document.getElementById('sumTotal'),
     avgUnit: document.getElementById('avgUnit'),
+    minBox: document.getElementById('minBox'),
+    minBoxText: document.getElementById('minBoxText'),
     quoteOut: document.getElementById('quoteOut'),
     wantWhen: document.getElementById('wantWhen'),
+    wantPlace: document.getElementById('wantPlace'),
     wantNote: document.getElementById('wantNote'),
     smsBtn: document.getElementById('smsBtn'),
+    smsBtnMain: document.getElementById('smsBtnMain'),
     copyBtn: document.getElementById('copyBtn'),
     clearBtn: document.getElementById('clearBtn'),
     copyMsg: document.getElementById('copyMsg'),
@@ -647,6 +679,14 @@ body.hasbar .foot { padding-bottom: 104px; }
     els.bar.hidden = false;
     document.body.classList.add('hasbar');
     els.barCount.textContent = '선택 ' + t.species + '종 · ' + fmt(t.qty) + '개';
+    var lack = MIN_ORDER_QTY - t.qty;
+    if (lack > 0) {
+      els.barMin.hidden = false;
+      els.barMin.textContent = '최소 ' + MIN_ORDER_QTY + '개 (' + lack + '개 부족)';
+    } else {
+      els.barMin.hidden = true;
+      els.barMin.textContent = '';
+    }
     els.barTotal.textContent = fmt(t.total) + '원';
   }
 
@@ -681,9 +721,11 @@ body.hasbar .foot { padding-bottom: 104px; }
     var lines = [];
     lines.push('[CU 간편식 단체주문 문의]');
     var when = String(ord.when || '').trim();
+    var place = String(ord.place || '').trim();
     var memo = String(ord.memo || '').trim();
     if (when) lines.push('희망일시: ' + when);
-    if (memo) lines.push('점포/메모: ' + memo);
+    lines.push('받을 위치: ' + (place || '(미입력)'));
+    if (memo) lines.push('요청사항: ' + memo);
     entries.forEach(function (e) {
       lines.push('- ' + e.it.name + ' × ' + e.n + ' = ' + fmt(e.it.price * e.n) + '원');
     });
@@ -700,12 +742,26 @@ body.hasbar .foot { padding-bottom: 104px; }
     var entries = cartEntries();
     var t = totals();
     var body = entries.length ? buildSmsBody(entries, t) : '';
+    var lack = Math.max(0, MIN_ORDER_QTY - t.qty);
+    var canOrder = t.qty >= MIN_ORDER_QTY;
     els.quoteOut.textContent = body;
     els.smsBtn.setAttribute('href', smsHref(body));
-    els.smsBtn.classList.toggle('disabled', !entries.length);
-    els.smsBtn.setAttribute('aria-disabled', entries.length ? 'false' : 'true');
+    var smsOff = !entries.length || !canOrder;
+    els.smsBtn.classList.toggle('disabled', smsOff);
+    els.smsBtn.setAttribute('aria-disabled', smsOff ? 'true' : 'false');
+    if (smsOff) els.smsBtn.setAttribute('disabled', ''); else els.smsBtn.removeAttribute('disabled');
+    els.smsBtnMain.textContent = canOrder ? '주문 문자로 보내기' : ('최소 ' + MIN_ORDER_QTY + '개부터 주문 가능 (' + lack + '개 부족)');
     els.copyBtn.disabled = !entries.length;
     els.clearBtn.disabled = !entries.length;
+    if (lack > 0) {
+      els.minBox.classList.remove('ok');
+      els.minBox.classList.add('warn');
+      els.minBoxText.textContent = '최소 주문수량 ' + MIN_ORDER_QTY + '개입니다 · ' + lack + '개 더 담아주세요';
+    } else {
+      els.minBox.classList.remove('warn');
+      els.minBox.classList.add('ok');
+      els.minBoxText.textContent = '최소 주문수량(' + MIN_ORDER_QTY + '개) 충족 · 주문 가능';
+    }
   }
 
   function renderSheet() {
@@ -845,8 +901,11 @@ body.hasbar .foot { padding-bottom: 104px; }
   }
 
   function copyDone(ok) {
+    var below = totals().qty < MIN_ORDER_QTY;
     if (ok) {
-      els.copyMsg.textContent = '주문 문자 문구를 복사했어요. 카톡·문자에 붙여넣으세요.';
+      els.copyMsg.textContent = below
+        ? ('견적 문구를 복사했어요. 최소 ' + MIN_ORDER_QTY + '개부터 주문 문자를 보낼 수 있어요.')
+        : '주문 문자 문구를 복사했어요. 카톡·문자에 붙여넣으세요.';
       els.copyMsg.className = 'copymsg ok';
     } else {
       els.copyMsg.textContent = '주문 문자 문구를 선택했어요. 길게 눌러 [복사]를 눌러 주세요.';
@@ -928,10 +987,16 @@ body.hasbar .foot { padding-bottom: 104px; }
   els.detScrim.addEventListener('click', closeDetail);
 
   els.wantWhen.value = ord.when;
+  els.wantPlace.value = ord.place;
   els.wantNote.value = ord.memo;
   els.wantWhen.addEventListener('input', function () {
     ord.when = els.wantWhen.value;
     ssSet('cu_when', ord.when);
+    refreshQuoteOut();
+  });
+  els.wantPlace.addEventListener('input', function () {
+    ord.place = els.wantPlace.value;
+    ssSet('cu_place', ord.place);
     refreshQuoteOut();
   });
   els.wantNote.addEventListener('input', function () {
