@@ -177,11 +177,12 @@ body.hasbar .foot { padding-bottom: 104px; }
 .sheet-wrap.open .sheet { transform: translateY(0); opacity: 1; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 10px 6px 20px; }
 .sheet-head h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; min-width: 0; white-space: nowrap; }
-.sheet-head-actions { display: flex; align-items: center; gap: 2px; flex: none; }
-.homebtn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 11px; border: 0; border-radius: 999px; background: var(--key); color: var(--onkey); font-size: 12.5px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: transform .12s ease-out; }
-.homebtn .glyph { width: 16px; height: 16px; }
-.homebtn:active { transform: scale(.96); }
-.sheet-body { overflow-y: auto; padding: 2px 16px 18px; -webkit-overflow-scrolling: touch; }
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 2px 16px 18px; -webkit-overflow-scrolling: touch; }
+.sheet-foot { flex: none; padding: 10px 16px 12px; border-top: 1px solid var(--fill-2); background: var(--card); }
+.homebtn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--fill-2); border-radius: 14px; background: var(--fill); color: var(--key); font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: transform .12s ease-out; }
+.homebtn .glyph { width: 18px; height: 18px; }
+.homebtn:active { transform: scale(.98); }
+@media (prefers-color-scheme: dark) { .homebtn { color: #D9C8FB; } }
 .sheet-sub { margin: 0 0 10px; font-size: 12px; color: var(--quiet); }
 .qlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .qi { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 14px; padding: 8px 10px; }
@@ -338,10 +339,7 @@ body.hasbar .foot { padding-bottom: 104px; }
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <header class="sheet-head">
       <h2 id="sheetTitle">단체주문 예상 견적서</h2>
-      <div class="sheet-head-actions">
-        <button type="button" id="homeBtn" class="homebtn" aria-label="견적서를 닫고 초기화면으로 이동"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg>초기화면으로</button>
-        <button type="button" id="closeSheet" class="iconbtn" aria-label="견적서 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
-      </div>
+      <button type="button" id="closeSheet" class="iconbtn" aria-label="견적서 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </header>
     <div class="sheet-body">
       <p class="sheet-sub">2026-12-22 CU 공식 홈페이지 판매가 기준 · 실제 점포 재고/발주 가능 여부는 주문 전 확인</p>
@@ -384,6 +382,9 @@ body.hasbar .foot { padding-bottom: 104px; }
       <p class="smsnote">위 버튼을 누르면 문자 앱이 열리며, [보내기]를 눌러야 주문 문의가 전달됩니다.</p>
       <p class="note">※ 이 견적은 CU 공식 홈페이지 판매가 기준의 예상 금액입니다. 실제 점포 재고·발주 가능 여부와 최종 금액은 매장에 확인해 주세요.</p>
     </div>
+    <footer class="sheet-foot" id="sheetFoot">
+      <button type="button" id="homeBtn" class="homebtn" aria-label="견적서를 닫고 초기화면으로 이동"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg>초기화면으로</button>
+    </footer>
   </section>
 </div>
 
@@ -478,6 +479,7 @@ body.hasbar .foot { padding-bottom: 104px; }
     scrim: document.getElementById('scrim'),
     closeSheet: document.getElementById('closeSheet'),
     homeBtn: document.getElementById('homeBtn'),
+    sheetFoot: document.getElementById('sheetFoot'),
     qlist: document.getElementById('qlist'),
     qEmpty: document.getElementById('qEmpty'),
     qEmptyClose: document.getElementById('qEmptyClose'),
@@ -714,6 +716,7 @@ body.hasbar .foot { padding-bottom: 104px; }
     els.sumTotal.textContent = fmt(t.total) + '원';
     els.avgUnit.textContent = t.qty > 0 ? fmt(Math.round(t.total / t.qty)) + '원' : '0원';
     els.qEmpty.hidden = entries.length > 0;
+    els.sheetFoot.hidden = entries.length === 0;
     if (!entries.length) {
       els.qlist.innerHTML = '';
       els.qlist.hidden = true;
